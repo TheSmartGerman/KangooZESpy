@@ -11,7 +11,7 @@
     <pt.alexmol.fluencezespy.TimelineSeekBar
         android:id="@+id/replayPosition"
         android:layout_width="match_parent"
-        android:layout_height="28dp"
+        android:layout_height="34dp"
         android:background="@null"
         android:contentDescription="@string/replay_position"
         android:progressDrawable="@android:color/transparent"

@@ -21,15 +21,16 @@ Only the debug version has these, in its settings under "SIMULATION":
 - **Synthetic data:** a simulated adapter and car with invented values.
 - **Recorded drive:** replays a file written with ["Diagnostic data"](diagnostic-data.md) on. In fast forward the app asks less often in relation to the drive and may miss short events.
 
-The bar of a recorded drive and the list of the files show three lines over its time:
+The bar of a recorded drive and the list of the files show four lines over its time:
 
 | Line | Colours |
 |---|---|
 | 1 | eco mode (green) and kickdown (red) |
 | 2 | low beam (yellow) and high beam (blue) |
 | 3 | cruise control (light green) and speed limiter (orange), not in standby |
+| 4 | lamp for a low battery (light pink), and over it reduced power (magenta): the battery can give less than 44 kW, the power of the motor |
 
-Grey means off. A dark gap means that the value was not read: the high speed mode leaves out all of them except the kickdown, and files of older versions have no lights. The lights are only read every ten seconds, so their times are not exact.
+Grey means off. A dark gap means that the value was not read: the high speed mode leaves out all of them except the kickdown, and files of older versions have no lights and no lamp. The lights and the lamp are often only read every ten seconds, so their times are not exact. The lamp counts as on until 60 seconds after it was last lit, because it may flash. Something else than the battery can also limit the power, which the line does not show.
 
 The values of both do not replace the stored values of the car.
 

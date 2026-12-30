@@ -10,6 +10,6 @@
     android:paddingStart="20dp"
     android:paddingTop="8dp"
     android:paddingEnd="20dp"
-    android:paddingBottom="26dp"
+    android:paddingBottom="31dp"
     android:textColor="?android:attr/textColorPrimary"
     android:textSize="15sp" />
