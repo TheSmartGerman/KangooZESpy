@@ -129,6 +129,10 @@ final class KangooValues {
         return miles ? text(km / KM_PER_MILE, decimals, "mi") : text(km, decimals, "km");
     }
 
+    static String speedText(double speed, boolean miles) {
+        return miles ? text(speed / KM_PER_MILE, 0, "mph") : text(speed, 0, "km/h");
+    }
+
 
     //****************************************************************************************
     // State of the car
