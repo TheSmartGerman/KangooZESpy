@@ -16,6 +16,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.ProgressBar;
+import android.widget.TextView;
 
 import pt.alexmol.fluencezespy.KangooSignals.Index;
 
@@ -49,6 +50,13 @@ public class Page0 extends PageFragment {
         //they are close together at the symbol of the health
         int[] texts = {R.id.batkm_0, R.id.totalkwh_0, R.id.health_0, R.id.ah_0};
         for (int id : texts) limitTextSize(v.findViewById(id));
+
+        //two groups stand side by side in the table, larger texts push the values out of the screen
+        ViewGroup table = v.findViewById(R.id.battery_grid_0);
+        for (int i = 0; i < table.getChildCount(); i++) {
+            View cell = table.getChildAt(i);
+            if (cell instanceof TextView) limitTextSize((TextView) cell);
+        }
 
         //opens the cell voltages
         v.findViewById(R.id.buttonbatterycell).setOnClickListener(new View.OnClickListener() {
