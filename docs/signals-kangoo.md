@@ -128,7 +128,7 @@ drive at a car on 2026-12-23, except for those marked "not checked" and the poin
 | Request | Min | Signal | Byte | Bits | Scaling | Unit | Index | Sources |
 |---|---|---|---|---|---|---|---|---|
 | 2118 | 5 | General odometer, see D1 | 3 | 24 | 1 | km | 19 | X |
-| 2110 | 19 | Lamp for a low traction battery, see D16 | 4 | bit 2 | 1 = lit at the moment | - | 199 | X |
+| 2110 | 19 | Lamp for a low traction battery, see D16 | 4 | bit 2 | 1 = lit at the moment | - | 137 | X |
 | 2119 | 4 | Distance until the next service, see D16 | 3 | 16 | 1 | km | 135 | X |
 | 211A | 3 | Time until the next service, see D16 | 3 | 8 | 1 | month | 136 | X |
 
@@ -274,6 +274,8 @@ The car counts as charging while the time to full charge is between 1 and 900 mi
   the first time it is lit until 15 s after the last time, and takes three changes within 10 s as flashing (`LampWatch`). **Not checked
   at a car: whether the app sees the flashing.** The lamp stands for a low battery. It is not known whether the car limits the power at the same
   time, see D21. A replay has only one value every 10 s if the log is from an older version, so it never shows the flashing.
+  The announcements of the battery power use the same value. If they are on, the app reads `2110` every 10 s also in the high speed mode
+  and while the page Cells is open. This is too rare to see the lamp flash.
   **The meaning of the others is not checked.**
 
   | Request | Min | Signal | Byte | Bits | Scaling | Unit |
@@ -382,6 +384,28 @@ provides them, so they were removed.
 
 The EVC also has values for battery fans (`2233FE`, `22341E`, `22341F`). The 22 kWh battery has
 no active cooling, so this app does not query them.
+
+## Heating and cooling, D22
+
+Not every car has the same equipment: some only have an electric heater (PTC), some an air
+conditioning, some a heater that burns fuel. The app shows only `223347` and the water temperature. These requests of
+the EVC are only read while the traffic is logged, and are not shown: the first two every 10 s, the next two once per
+minute, and the equipment once per connection. **None of them was checked at a car.**
+
+| Request | Min | Signal | Byte | Bits | Scaling | Unit |
+|---|---|---|---|---|---|---|
+| 2233A7 | 4 | Estimated power consumption of the compressor | 4 | 8 | *25 | W |
+| 223348 | 4 | PTC request | 4 | 8 | 1 | % |
+| 22343B | 4 | State of the compressor (0 = invalid, 1 = off, 2 = starting, 3 = on) | 4 | bits 6..7 | 1 | - |
+| 2233CC | 4 | Relay of the fuel heater (1 = requested) | 4 | bit 7 | 1 | - |
+| 223434 | 4 | PTC (0 = none, 1 = heats water, 2 = heats air) | 4 | bits 6..7 | 1 | - |
+| 2233A5 | 4 | Compressor (0 = none, 1 = Denso ES27) | 4 | bits 6..7 | 1 | - |
+| 2233A9 | 4 | Fuel heater (0 = none, 1 = Eberspächer Hydronic 2) | 4 | bits 6..7 | 1 | - |
+
+Open is whether `223347` already includes the compressor. Its name speaks of the heater, but its internal name may
+stand for the whole thermal comfort. If it does not, "HV loads" is too low while the air conditioning runs. If it does,
+adding `2233A7` would count it twice. No value for the power or the fuel consumption of the fuel heater was found, and a
+heater that was fitted later is probably unknown to the EVC.
 
 ## Calculated by the app
 

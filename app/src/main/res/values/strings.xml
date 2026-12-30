@@ -66,8 +66,9 @@
     <string name="cell_voice_german">Deutsch</string>
     <string name="cell_voice_english">English</string>
     <string name="cell_voice_test">Test voice</string>
+    <string name="cell_power_setting">Announce reduced battery power</string>
     <string name="cell_voice_missing">This device has no voice for this language, there is a sound instead</string>
-    <string name="cell_note">Only while driving. The limits are a choice of the app, not of Renault.</string>
+    <string name="cell_note">Only while driving. The limits are a choice of the app, not of Renault. The battery power is only announced while the low battery lamp is on.</string>
     <string name="cell_warning_low">Low cell: %1$s (limit %2$s)</string>
     <string name="cell_warning_difference">Cell difference: %1$s (limit %2$s)</string>
     <string name="cell_warning_close">Hide the warning</string>

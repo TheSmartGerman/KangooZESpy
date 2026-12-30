@@ -10,6 +10,7 @@ import java.io.StringWriter;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.EnumSet;
 import java.util.List;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
@@ -63,6 +64,9 @@ public class ElmProtocolTest {
         //so long that the speed is not read again within a cycle
         long speedInterval = 1000000L;
         volatile boolean stop = false;
+        //ms that each pass takes for the cycles, 0 = the real time. A slow computer must not make more cycles due.
+        long passMillis = 0;
+        private long clock = 0;
 
         TestTask(ElmTransport elm) {
             super(new ContextWrapper(null), null); //its getString() returns null
@@ -85,7 +89,13 @@ public class ElmProtocolTest {
         }
 
         @Override
+        long clockMillis() {
+            return passMillis == 0 ? super.clockMillis() : clock;
+        }
+
+        @Override
         void publishProgress(int indice, int dado) {
+            if (indice == 0 && dado == 21) clock += passMillis;
             events.add(new int[]{indice, dado});
             //step 23 is the end of a cycle, but it is only reported once a second
             if (indice == 0 && dado == 23) stop = endOfCycle();
@@ -129,6 +139,7 @@ public class ElmProtocolTest {
     public void setUp() {
         BTELMAsyncTask.setPausaMain(false);
         BTELMAsyncTask.backGroundMode = false;
+        BTELMAsyncTask.setCellsFirst(false);
     }
 
     private static TestTask runOneCycle(ElmTransport elm) {
@@ -311,6 +322,98 @@ public class ElmProtocolTest {
         }
     }
 
+    //the requests of each pass. The page Cells is open in the passes from "open" to before "closed", counted from 0.
+    private static List<List<String>> passesWithCells(final int open, final int closed, final int count,
+                                                      final boolean highSpeed, boolean logged) {
+        final TestElm car = new TestElm();
+        final List<List<String>> passes = new ArrayList<List<String>>();
+        TestTask task = new TestTask(car) {
+            private int started = 0;
+
+            @Override
+            void publishProgress(int indice, int dado) {
+                super.publishProgress(indice, dado);
+                if (indice != 0 || dado != 21) return;
+                if (started > 0 && started <= count) passes.add(car.requests());
+                car.commands.clear();
+                if (started == open) {
+                    BTELMAsyncTask.setCellsFirst(true);
+                    if (highSpeed) onBusEvent(new MainTaskResultEvent(6));
+                }
+                if (started == closed) BTELMAsyncTask.setCellsFirst(false);
+                if (started++ >= count) stop = true;
+            }
+
+            @Override
+            boolean endOfCycle() {
+                return started > count;
+            }
+        };
+        task.passMillis = 1001L;
+        if (logged) task.trafficLog = new ElmTrafficLog(new StringWriter());
+        try {
+            task.doInBackground();
+        }
+        finally {
+            BTELMAsyncTask.setCellsFirst(false);
+        }
+        return passes;
+    }
+
+    @Test
+    public void readsTheCellsEverySecondWhileTheirPageIsOpen() {
+        List<List<String>> passes = passesWithCells(3, 5, 6, false, false);
+        assertEquals(0, count(passes.get(2), "2141"));
+        for (int i = 3; i < 5; i++) {
+            List<String> pass = passes.get(i);
+            assertEquals(Arrays.asList("222050", "22202E", "22200E", "2101", "2103", "2141", "2142"), withoutLines(pass));
+        }
+        assertEquals(0, count(passes.get(5), "2141"));
+        assertEquals(1, count(passes.get(5), "223452"));
+    }
+
+    //without the number of lines that the ELM327 is told
+    private static List<String> withoutLines(List<String> requests) {
+        List<String> data = new ArrayList<String>();
+        for (String request : requests) {
+            int length = Integer.parseInt(request.substring(0, 2)) * 2;
+            data.add(request.substring(2, 2 + length));
+        }
+        return data;
+    }
+
+    //also if the page was opened before anything else was read
+    @Test
+    public void readsWhatHadToWaitAfterThePageCells() {
+        List<List<String>> passes = passesWithCells(0, 2, 3, false, false);
+        for (int i = 0; i < 2; i++) {
+            for (String data : withoutLines(passes.get(i))) {
+                assertTrue(data, Arrays.asList("222050", "22202E", "22200E", "2101", "2103", "2141", "2142", "2107")
+                        .contains(data));
+            }
+        }
+        List<String> after = withoutLines(passes.get(2));
+        for (KangooSignals.Request request : KangooSignals.REQUESTS) {
+            if (request.cycle != KangooSignals.Cycle.MINUTE && request.cycle != KangooSignals.Cycle.TEN_MINUTES) continue;
+            if (KangooSignals.CELLS_FIRST.contains(request)) continue;
+            assertTrue(request.data, after.contains(request.data));
+        }
+    }
+
+    @Test
+    public void logsThePowerLimitsWhileThePageCellsIsOpen() {
+        List<String> all = new ArrayList<String>();
+        for (List<String> pass : passesWithCells(0, 99, 12, false, true)) all.addAll(pass);
+        for (KangooSignals.Request request : KangooSignals.LOGGED_ONLY) {
+            assertEquals(request.data, KangooSignals.POWER_LIMITS.contains(request), count(all, request.data) > 0);
+        }
+    }
+
+    @Test
+    public void highSpeedModeGoesBeforeTheCells() {
+        assertEquals(FAST_REQUESTS, passesWithCells(2, 99, 3, true, false).get(2));
+    }
+
     private static final List<String> FAST_REQUESTS =
             Arrays.asList("032220501", "03222C2C1", "0322202E1", "0322200F1", "0322301C1", "0322301D1", "0322300E1");
 
@@ -343,6 +446,8 @@ public class ElmProtocolTest {
                 return false;
             }
         };
+        //the third pass is due after a second, but not yet after five
+        task.passMillis = 1001L;
         task.doInBackground();
         return car.requests();
     }
@@ -547,7 +652,7 @@ public class ElmProtocolTest {
         for (KangooSignals.Request request : KangooSignals.LOGGED_ONLY) {
             if (request.cycle == KangooSignals.Cycle.ONCE) once.add(request);
         }
-        assertEquals(4, once.size());
+        assertEquals(7, once.size());
         //only one cycle per second is reported, so there can be more than one pass between two of them
         List<String> all = new ArrayList<String>();
         for (List<String> cycle : loggedCycles(3, false, null)) all.addAll(cycle);
@@ -562,6 +667,18 @@ public class ElmProtocolTest {
         }
         assertEquals(1, count(all, once.get(0).data));
         assertEquals(1, count(all, once.get(1).data));
+    }
+
+    @Test
+    public void readsHeatingAndCoolingOnlyForTheLog() {
+        List<String> logged = loggedCycles(1, false, null).get(0);
+        TestElm elm = new TestElm();
+        runOneCycle(elm);
+        for (String data : Arrays.asList("2233A7", "223348", "22343B", "2233CC")) {
+            assertEquals(data, 1, count(logged, data));
+            assertEquals(data, 0, count(elm.requests(), data));
+        }
+        for (String data : Arrays.asList("223434", "2233A5", "2233A9")) assertEquals(data, 0, count(elm.requests(), data));
     }
 
     //also without a log, but not again in the next cycles
@@ -755,6 +872,50 @@ public class ElmProtocolTest {
         }
         finally {
             CellAlarm.setWatching(false, false);
+        }
+    }
+
+    @Test
+    public void readsTheLampAndTheBatteryPowerIfWanted() {
+        List<String> logged = loggedCycles(1, false, null).get(0);
+        assertEquals(1, count(clusterRequests(null), "2110"));
+        TestElm elm = new TestElm();
+        runOneCycle(elm);
+        assertEquals(1, count(elm.requests(), "2110"));
+        try {
+            CellAlarm.setWatchingPower(true);
+            assertEquals(FAST_REQUESTS, secondCycle(true, 1000L));
+            assertFalse(CellAlarm.isWatched(KangooSignals.BATTERY_MAIN, EnumSet.of(KangooSignals.Cycle.SECOND)));
+            assertTrue(CellAlarm.isWatched(KangooSignals.BATTERY_MAIN, EnumSet.of(KangooSignals.Cycle.FIVE_SECONDS)));
+            assertFalse(CellAlarm.isWatched(KangooSignals.CELL_LIMITS, EnumSet.of(KangooSignals.Cycle.FIVE_SECONDS)));
+            elm = new TestElm();
+            assertValue(runOneCycle(elm), KangooSignals.EVENT_OFFSET + KangooSignals.Index.LOW_BATTERY_LAMP, 0);
+            assertEquals(1, count(elm.requests(), "2110"));
+            //not twice for the log
+            assertEquals(count(logged, "2110"), count(loggedCycles(1, false, null).get(0), "2110"));
+            assertEquals(Arrays.asList("022118"), clusterRequests("NO DATA\r\r>"));
+        }
+        finally {
+            CellAlarm.setWatchingPower(false);
+        }
+    }
+
+    //neither the page Cells nor the high speed mode may stop the announcements
+    @Test
+    public void goesOnReadingTheBatteryPowerInEachMode() {
+        for (boolean highSpeed : new boolean[]{false, true}) {
+            try {
+                CellAlarm.setWatchingPower(true);
+                List<String> all = new ArrayList<String>();
+                for (List<String> pass : passesWithCells(3, 99, 15, highSpeed, false).subList(3, 15)) all.addAll(pass);
+                int lamps = count(all, "2110");
+                assertTrue("lamp " + lamps, lamps >= 1 && lamps <= 2);
+                int powers = count(all, "2101");
+                assertTrue("power " + powers, highSpeed ? powers >= 2 && powers <= 3 : powers >= 11);
+            }
+            finally {
+                CellAlarm.setWatchingPower(false);
+            }
         }
     }
 

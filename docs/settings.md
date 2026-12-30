@@ -79,6 +79,7 @@ The app can warn of a weak cell of the high voltage battery while driving. Every
 | Warn if a cell voltage is low | Warns if the lowest cell falls to the limit of the slider, 3.00 to 3.60 V | off, 3.20 V |
 | Warn if the cells differ | Warns if the difference between the highest and the lowest cell reaches the limit of the slider, 50 to 300 mV | off, 120 mV |
 | Voice output | Speaks the warning in German or English. "Test voice" speaks an example. Music gets quieter meanwhile | off, German on a German device, else English |
+| Announce reduced battery power | Speaks the power that the battery can give, each time it has changed by 5 kW or more. Needs "Voice output", but not the two warnings above | off |
 
 - **The limits are a choice of the app, not of Renault.** They come from one car with a 22 kWh battery:
   - On normal drives in December the lowest cell stayed above 3.3 V and the difference below 110 mV, also at full throttle with a cold battery. There would have been no warning.
@@ -87,8 +88,13 @@ The app can warn of a weak cell of the high voltage battery while driving. Every
 - The sliders of the debug version go up to 4.00 V and down to 20 mV. Such limits are passed in normal driving, they are only for testing the warning. The release version uses its own nearest limit instead.
 - [Where the warning is shown](pages.md#warning-of-the-cells)
 - The voice repeats the same warning after two minutes at the earliest. It uses the voice of the device. If there is none for the language, the app plays the notification sound instead.
+- The battery power is only announced while the car moves and the lamp for a low traction battery in the instrument cluster is on:
+  - The first announcement compares with the highest value of the drive, the next ones with the value announced before. Two measurements in a row must show the change, and there are at least ten seconds between two announcements.
+  - The signal of the lamp changes all the time when the battery is almost empty. So the app takes the lamp as on for 60 seconds after it was last on.
+  - **It is the limit of the battery, the car can give less.** On a drive down to 0 % the battery allowed up to 60 kW again, but never gave more than 15 kW. It is not known what limited it.
+  - The signal of the lamp fits one recorded drive. It was not compared with the lamp in the car.
 - With "Run in background" the voice also works while another app is open.
-- In the high speed mode the app reads the cells every five seconds if one of the warnings is on, and more often once a limit is passed. This slows the speed down a little.
+- In the high speed mode the app reads the cells every five seconds if one of the warnings is on, and more often once a limit is passed. For the battery power it reads the battery every five seconds and the instrument cluster every ten seconds. Both slow the speed down a little.
 
 ## Service and inspection dates
 

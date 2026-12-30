@@ -312,12 +312,6 @@ class SimulatedElmTransport implements ElmTransport {
         return elapsedMillis() / 1000.0;
     }
 
-    //only to show the symbol, it does not fit the state of charge
-    private boolean lowBatteryLamp() {
-        double time = cycleSeconds();
-        return time >= 60.0 && time < 90.0 || time >= 90.0 && time < 120.0 && (int) time % 2 == 0;
-    }
-
     //within the cycle of driving and charging
     private double cycleSeconds() {
         return seconds() % 180.0;
@@ -352,6 +346,21 @@ class SimulatedElmTransport implements ElmTransport {
     //while the regeneration is highest
     private boolean braking() {
         return !charging() && power() < -20.0;
+    }
+
+    //for the turtle in the dial: on for 50 s, then flashing with 1 s each
+    private boolean lowBatteryLamp() {
+        return lowBattery() && (cycleSeconds() < 70.0 || (int) cycleSeconds() % 2 == 0);
+    }
+
+    //for the lamp and the announcements of the power, although the battery is not empty
+    private boolean lowBattery() {
+        return cycleSeconds() >= 20.0 && cycleSeconds() < 100.0;
+    }
+
+    //kW, goes down to 15 and up again while the lamp is on
+    private double possiblePower() {
+        return lowBattery() ? 15.0 + Math.abs(cycleSeconds() - 60.0) * 1.25 : 65.0;
     }
 
     private double packVoltage() {
@@ -468,7 +477,7 @@ class SimulatedElmTransport implements ElmTransport {
                 return new Response(request, 53)
                         .put(9, 4, Math.round(current() * -1000.0))     //mA, negative when discharged
                         .put(25, 2, 2200)                               //possible input power, 10 W
-                        .put(27, 2, 6500)                               //possible output power, 10 W
+                        .put(27, 2, Math.round(possiblePower() * 100.0))    //possible output power, 10 W
                         .put(29, 2, Math.round(packVoltage() * 100.0))
                         .put(31, 2, 14250)                              //12 V battery, mV
                         .put(35, 2, 90)                                 //internal resistance, mOhm
@@ -624,6 +633,16 @@ class SimulatedElmTransport implements ElmTransport {
                 return value(request, 1, 0);
             case "223347":      //heater power, 25 W
                 return value(request, 1, 48);
+            case "223348":      //PTC request, %
+                return value(request, 1, 25);
+            case "223434":      //PTC that heats water, no compressor, no fuel heater
+                return value(request, 1, 1);
+            case "2233A5":
+            case "2233A9":
+            case "2233A7":      //so no power, no valid state and no request for the relay
+            case "22343B":
+            case "2233CC":
+                return value(request, 1, 0);
             case "22336C":      //battery swaps, 1 with the first battery
                 return value(request, 2, 1);
             case "22343D":      //the last ten of them: none
@@ -698,7 +717,7 @@ class SimulatedElmTransport implements ElmTransport {
                 return new Response(request, 17).bytes();
             case "2111":        //interval: 20 * 1000 km, 12 months, warning 15 * 100 km before
                 return new Response(request, 52).put(19, 1, 20).put(20, 1, 12).put(21, 1, 15).bytes();
-            case "2110":        //lamp for a low battery: on, then flashing with 1 s each; speed, km/h
+            case "2110":        //lamp for a low traction battery, speed, km/h
                 return new Response(request, 19).put(4, 1, lowBatteryLamp() ? 0x20 : 0).put(12, 2, Math.round(speed())).bytes();
             default:
                 return null;

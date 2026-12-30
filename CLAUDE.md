@@ -52,6 +52,7 @@ All classes are in `app/src/main/java/pt/alexmol/fluencezespy`. The package keep
 | `UpdateCheck`, `UpdateSettings`, `AppVersion` | search for a newer version on GitHub, its lines in the settings, and the comparison of versions |
 | `ServiceDates`, `ServiceReminder`, `ReminderBar`, `ServiceSettings` | service and inspection dates of the user: when they are due, storage and notification, the line below the pages, and the lines in the settings |
 | `CellWarning`, `CellAlarm`, `CellVoice`, `CellWarningBar`, `CellSettings` | warnings of the cells: when to warn, watching the connection, voice, the red line above the pages, and the lines in the settings |
+| `PowerAnnouncement` | when to announce the power that the battery can give, spoken by `CellAlarm` |
 | `CarPicture`, `ColourPalette` | picture of the car in the selected colours, and the palettes for them |
 
 The way of a value: `BTELMAsyncTask` reads it, `KangooSignals` decodes it, `MyBus` brings it to `MainActivity`, which keeps the raw value in `valoresmemorizados`. The pages show it through `KangooValues`.
@@ -82,7 +83,7 @@ Read as rarely as the value allows (`Cycle`): every request slows down the speed
 - Java 8 language level, no Kotlin. Add a new library only if it is really needed, and list it in `app/src/main/assets/third_party_licenses.txt`.
 - Keep protocol and calculation code free of Android classes, so that it can be tested on the JVM.
 - Keep changes small, and do not reformat code that you do not change.
-- The pictures of the cars, the battery and the power scale come from `tools/*.py`. Change the scripts, not the results.
+- The pictures of the cars, the battery and the power scale, and the symbols with a car, come from `tools/*.py`. Change the scripts, not the results.
 
 ## Branches
 

@@ -18,6 +18,7 @@ final class CellSettings {
     private final Limit low;
     private final Limit difference;
     private final CheckBox voiceOn;
+    private final CheckBox powerOn;
     private final RadioButton german;
     private final RadioButton english;
     private final CellVoice voice;
@@ -91,9 +92,11 @@ final class CellSettings {
                 R.id.cellDifferenceValue, R.id.cellDifferenceLimitLowest, R.id.cellDifferenceLimitHighest,
                 CellWarning.LOWEST_DIFFERENCE, CellWarning.HIGHEST_DIFFERENCE, CellWarning.DIFFERENCE_STEP);
         voiceOn = activity.findViewById(R.id.checkBoxCellVoice);
+        powerOn = activity.findViewById(R.id.checkBoxCellPower);
         german = activity.findViewById(R.id.cellVoiceGerman);
         english = activity.findViewById(R.id.cellVoiceEnglish);
         voiceOn.setSaveEnabled(false);
+        powerOn.setSaveEnabled(false);
         german.setSaveEnabled(false);
         english.setSaveEnabled(false);
 
@@ -105,12 +108,14 @@ final class CellSettings {
             difference.set(settings.getBoolean(CellAlarm.SETTING_DIFFERENCE_ON, false),
                     settings.getInt(CellAlarm.SETTING_DIFFERENCE_LIMIT, CellWarning.DEFAULT_DIFFERENCE));
             voiceOn.setChecked(settings.getBoolean(CellAlarm.SETTING_VOICE, false));
+            powerOn.setChecked(settings.getBoolean(CellAlarm.SETTING_POWER, false));
         }
         else {
             low.set(state.getBoolean(CellAlarm.SETTING_LOW_ON), state.getInt(CellAlarm.SETTING_LOW_LIMIT));
             difference.set(state.getBoolean(CellAlarm.SETTING_DIFFERENCE_ON),
                     state.getInt(CellAlarm.SETTING_DIFFERENCE_LIMIT));
             voiceOn.setChecked(state.getBoolean(CellAlarm.SETTING_VOICE));
+            powerOn.setChecked(state.getBoolean(CellAlarm.SETTING_POWER));
             isGerman = state.getBoolean(CellAlarm.SETTING_GERMAN);
         }
         german.setChecked(isGerman);
@@ -120,12 +125,16 @@ final class CellSettings {
 
         voice = new CellVoice(activity);
         voice.setOnMissing(() -> Toast.makeText(activity, R.string.cell_voice_missing, Toast.LENGTH_LONG).show());
-        activity.findViewById(R.id.cellVoiceTest).setOnClickListener(view -> voice.speak(
-                CellWarning.speech(CellWarning.Kind.LOW_CELL, low.millivolts(), german.isChecked(), true),
-                german.isChecked()));
+        activity.findViewById(R.id.cellVoiceTest).setOnClickListener(view -> voice.speak(example(), german.isChecked()));
+    }
+
+    private String example() {
+        String text = CellWarning.speech(CellWarning.Kind.LOW_CELL, low.millivolts(), german.isChecked(), true);
+        return powerOn.isChecked() ? text + " " + PowerAnnouncement.speech(5500, -1, german.isChecked(), false) : text;
     }
 
     private void showVoice() {
+        powerOn.setEnabled(voiceOn.isChecked());
         german.setEnabled(voiceOn.isChecked());
         english.setEnabled(voiceOn.isChecked());
         activity.findViewById(R.id.cellVoiceTest).setEnabled(voiceOn.isChecked());
@@ -141,6 +150,7 @@ final class CellSettings {
         state.putBoolean(CellAlarm.SETTING_DIFFERENCE_ON, difference.on.isChecked());
         state.putInt(CellAlarm.SETTING_DIFFERENCE_LIMIT, difference.millivolts());
         state.putBoolean(CellAlarm.SETTING_VOICE, voiceOn.isChecked());
+        state.putBoolean(CellAlarm.SETTING_POWER, powerOn.isChecked());
         state.putBoolean(CellAlarm.SETTING_GERMAN, german.isChecked());
     }
 
@@ -150,6 +160,7 @@ final class CellSettings {
         editor.putBoolean(CellAlarm.SETTING_DIFFERENCE_ON, difference.on.isChecked());
         editor.putInt(CellAlarm.SETTING_DIFFERENCE_LIMIT, difference.millivolts());
         editor.putBoolean(CellAlarm.SETTING_VOICE, voiceOn.isChecked());
+        editor.putBoolean(CellAlarm.SETTING_POWER, powerOn.isChecked());
         editor.putBoolean(CellAlarm.SETTING_GERMAN, german.isChecked());
     }
 }

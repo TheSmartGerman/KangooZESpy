@@ -120,6 +120,12 @@ class BTELMAsyncTask implements MyBus.Listener {
         PAUSAMAIN = pausa;
     }
 
+    //While the page Cells is open. The cells are then read every second instead of every minute, and all that the
+    //page does not show has to wait.
+    static void setCellsFirst(boolean first) {
+        cellsFirst = first;
+    }
+
     @Override
     public void onBusEvent(Object event) {
         if (event instanceof MainTaskResultEvent) recebereventosmain((MainTaskResultEvent) event);
@@ -169,6 +175,7 @@ class BTELMAsyncTask implements MyBus.Listener {
     static boolean backGroundMode = false;
     private static boolean debugMode = false;
     private static volatile boolean hsm = false;
+    private static volatile boolean cellsFirst = false;
 
     //Settings of the ELM327 as last confirmed, null if unknown. Repeating them would take most of the time
     //of a request.
@@ -303,10 +310,10 @@ class BTELMAsyncTask implements MyBus.Listener {
         int passoanterior = 0;
         //boolean ultimavalida = false;
 
-        long timebt1 = Calendar.getInstance().getTimeInMillis();          //ciclo 1s
-        long timebt2 = Calendar.getInstance().getTimeInMillis() - 40000L; //ciclo 1minuto
-        long timebt3 = Calendar.getInstance().getTimeInMillis() - 5000L;  //ciclo 10s
-        long timebt4 = Calendar.getInstance().getTimeInMillis() - 3000L;  //ciclo 5s
+        long timebt1 = clockMillis();          //ciclo 1s
+        long timebt2 = clockMillis() - 40000L; //ciclo 1minuto
+        long timebt3 = clockMillis() - 5000L;  //ciclo 10s
+        long timebt4 = clockMillis() - 3000L;  //ciclo 5s
 
         boolean ciclo1s = true;
         boolean ciclo1m = true;
@@ -837,28 +844,28 @@ class BTELMAsyncTask implements MyBus.Listener {
                 //os ciclos não são exactos para os desfasar
                 //se horaactual - horainicioultimociclo > x então reinicia
 
-                if ((Calendar.getInstance().getTimeInMillis() - timebt1) > 1000L ) {
+                if ((clockMillis() - timebt1) > 1000L ) {
                     ciclo1s = true;
-                    timebt1 = Calendar.getInstance().getTimeInMillis();
+                    timebt1 = clockMillis();
                 }
                 else ciclo1s = false;
 
-                if ((Calendar.getInstance().getTimeInMillis() - timebt2) > 60555L ) {
+                if ((clockMillis() - timebt2) > 60555L ) {
                     ciclo1m = true;
-                    timebt2 = Calendar.getInstance().getTimeInMillis();
+                    timebt2 = clockMillis();
                 }
                 else ciclo1m = false;
 
-                if ((Calendar.getInstance().getTimeInMillis() - timebt3) > 10333L ) {
+                if ((clockMillis() - timebt3) > 10333L ) {
                     ciclo10s = true;
-                    timebt3 = Calendar.getInstance().getTimeInMillis();
+                    timebt3 = clockMillis();
                 }
                 else ciclo10s = false;
 
 
-                if ((Calendar.getInstance().getTimeInMillis() - timebt4) > 5111L ) {
+                if ((clockMillis() - timebt4) > 5111L ) {
                     ciclo5s = true;
-                    timebt4 = Calendar.getInstance().getTimeInMillis();
+                    timebt4 = clockMillis();
                 }
                 else ciclo5s = false;
 
@@ -930,6 +937,16 @@ class BTELMAsyncTask implements MyBus.Listener {
 
     private LampWatch lamp = null;
 
+    //for the cycles
+    long clockMillis() {
+        return Calendar.getInstance().getTimeInMillis();
+    }
+
+    //the high speed mode goes first
+    private static boolean isCellsFirst() {
+        return cellsFirst && !hsm;
+    }
+
     private static boolean isReady() {
         return mmSocket2 != null && mmSocket2.isConnected() && READYtoRW2;
     }
@@ -991,6 +1008,8 @@ class BTELMAsyncTask implements MyBus.Listener {
             if (frame == KangooSignals.CHARGER && chargerRead) continue;
             //the high speed mode leaves out all that is not needed for the power
             if (hsm && frame != KangooSignals.ENERGY) continue;
+            //has the state of charge of the dashboard, and tells whether the car is charging
+            if (isCellsFirst() && frame != KangooSignals.DASHBOARD) continue;
             if (aliveByEcus && silentFrames.contains(frame) && !due.contains(KangooSignals.Cycle.MINUTE)) continue;
             refreshSpeed();
             if (readFrame(frame)) silentFrames.remove(frame);
@@ -1086,7 +1105,8 @@ class BTELMAsyncTask implements MyBus.Listener {
     }
 
     private boolean isLampWatched(Set<KangooSignals.Cycle> due) {
-        return !hsm && due.contains(KangooSignals.Cycle.SECOND) && lamp.isWatched(System.nanoTime() / 1000000L);
+        return !hsm && !isCellsFirst() && due.contains(KangooSignals.Cycle.SECOND)
+                && lamp.isWatched(System.nanoTime() / 1000000L);
     }
 
     private void sendRequests(Set<KangooSignals.Cycle> due) {
@@ -1103,10 +1123,22 @@ class BTELMAsyncTask implements MyBus.Listener {
         if (due.contains(KangooSignals.Cycle.MINUTE)) silentEcus.clear();
         for (KangooSignals.Request request : KangooSignals.REQUESTS) {
             if (isCancelled() || !isReady()) return;
-            boolean watched = hsm && request == KangooSignals.CELL_LIMITS
-                    && CellAlarm.isWanted(due.contains(KangooSignals.Cycle.SECOND),
-                            due.contains(KangooSignals.Cycle.FIVE_SECONDS))
+            boolean watched = hsm && CellAlarm.isWatched(request, due)
                     || request == KangooSignals.LOW_BATTERY_LAMP && isLampWatched(due);
+            //asked for each request, so that a long pass does not hold up the page
+            if (isCellsFirst()) {
+                //an announcement must not depend on the page
+                boolean announced = request == KangooSignals.LOW_BATTERY_LAMP && CellAlarm.isPowerWanted();
+                if (!KangooSignals.CELLS_FIRST.contains(request) && !announced) {
+                    //sent when the page is closed, the others are due again within seconds
+                    if (due.contains(request.cycle) && (request.cycle == KangooSignals.Cycle.MINUTE
+                            || request.cycle == KangooSignals.Cycle.TEN_MINUTES)) postponed.add(request);
+                    continue;
+                }
+                if (request == KangooSignals.CELLS_1 || request == KangooSignals.CELLS_2) {
+                    watched = due.contains(KangooSignals.Cycle.SECOND);
+                }
+            }
             if (!due.contains(request.cycle) && !watched && !postponed.contains(request)) continue;
             if (firstPass && request.postponed) {
                 postponed.add(request);
@@ -1120,8 +1152,8 @@ class BTELMAsyncTask implements MyBus.Listener {
                 if (request.cycle == KangooSignals.Cycle.TEN_MINUTES) postponed.add(request);
                 continue;
             }
-            //the high speed mode only reads the fast values, the battery while charging, and the cells if the user
-            //wants to be warned
+            //the high speed mode only reads the fast values, the battery while charging, and what the user wants to be
+            //warned of
             if (hsm && !watched && request.cycle != KangooSignals.Cycle.ALWAYS
                     && !(charging && request == KangooSignals.BATTERY_MAIN)) continue;
 
@@ -1138,6 +1170,7 @@ class BTELMAsyncTask implements MyBus.Listener {
         boolean onceIsDue = true;
         for (KangooSignals.Request request : KangooSignals.LOGGED_ONLY) {
             if (isCancelled() || !isReady()) return;
+            if (isCellsFirst() && !KangooSignals.POWER_LIMITS.contains(request)) continue;
             if (request.cycle == KangooSignals.Cycle.ONCE) {
                 //one per pass, so that they do not hold up the others
                 if (!onceIsDue || !readOnce.add(request)) continue;
@@ -1156,7 +1189,7 @@ class BTELMAsyncTask implements MyBus.Listener {
         final List<int[]> values = new ArrayList<int[]>();
         postponed.addAll(KangooSignals.JOURNAL);
         for (KangooSignals.Request request : KangooSignals.JOURNAL) {
-            if (isCancelled() || !isReady() || hsm) return;
+            if (isCancelled() || !isReady() || hsm || isCellsFirst()) return;
             refreshSpeed();
             for (KangooSignals.Signal signal : request.signals) {
                 values.add(new int[]{signal.event, KangooValues.UNKNOWN});
@@ -1207,6 +1240,11 @@ class BTELMAsyncTask implements MyBus.Listener {
         if (isCancelled() || !isReady()) return;
         if (System.nanoTime() - speedReadAt < speedIntervalMillis() * 1000000L) return;
         send(KangooSignals.SPEED);
+        if (isCellsFirst()) {
+            send(KangooSignals.ACCELERATOR);
+            if (ELMREADY2 == 2) publishProgress(3, 0);
+            return;
+        }
         send(KangooSignals.KICK_DOWN);
         send(KangooSignals.ACCELERATOR);
         send(KangooSignals.BRAKE_PEDAL);

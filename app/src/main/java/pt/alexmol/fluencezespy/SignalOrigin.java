@@ -316,10 +316,16 @@ final class SignalOrigin {
                 Index.BATTERY_TEMPERATURE_4, Index.MIN_BATTERY_TEMPERATURE);
         view(R.id.maxinputpower_0, Index.INPUT_POSSIBLE_POWER);
         view(R.id.maxoutputpower_0, Index.OUTPUT_POSSIBLE_POWER);
-        view(R.id.totcharged_0, of(Index.LIFETIME_ENERGY), calculated("LIFE_AVG", Index.ENERGY_CONSUMED, Index.ODOMETER));
-        view(R.id.bat_data_0, Index.INTERNAL_RESISTANCE, Index.DEGRADATION_CAPACITY, Index.DEGRADATION_RESISTANCE,
-                Index.NORMAL_CHARGES, Index.QUICK_CHARGES, Index.FULL_CHARGES, Index.PARTIAL_CHARGES,
-                Index.INSULATION_RESISTANCE);
+        view(R.id.batlife_0, of(Index.LIFETIME_ENERGY));
+        view(R.id.batavg_0, calculated("LIFE_AVG", Index.ENERGY_CONSUMED, Index.ODOMETER));
+        view(R.id.batir_0, Index.INTERNAL_RESISTANCE);
+        view(R.id.batahdeg_0, Index.DEGRADATION_CAPACITY);
+        view(R.id.batirdeg_0, Index.DEGRADATION_RESISTANCE);
+        view(R.id.batins_0, Index.INSULATION_RESISTANCE);
+        view(R.id.chgslow_0, Index.NORMAL_CHARGES);
+        view(R.id.chgquick_0, Index.QUICK_CHARGES);
+        view(R.id.chgfull_0, Index.FULL_CHARGES);
+        view(R.id.chgpart_0, Index.PARTIAL_CHARGES);
         view(R.id.hvbatfail_0, Index.INSULATION_LEVEL, Index.HV_BATTERY_STATUS);
         view(R.id.quickdrops_0, Index.QUICK_DROPS);
         view(R.id.lbc_0, Index.LBC_PART_NUMBER, Index.LBC_PART_NUMBER_END, Index.LBC_DIAGNOSTIC_VERSION,
@@ -346,6 +352,8 @@ final class SignalOrigin {
         //page "Cells", the bars have ofCell()
         view(R.id.battery_information, Index.SOC, Index.DASHBOARD_SOC, Index.STATE_OF_HEALTH, Index.PRESENT_FULL_CAPACITY,
                 Index.BATTERY_MILEAGE, Index.LIFETIME_ENERGY, Index.ODOMETER);
+        view(R.id.power_information, batteryPower, of(Index.BATTERY_CURRENT), of(Index.SUM_OF_CELL_VOLTAGES),
+                of(Index.OUTPUT_POSSIBLE_POWER), of(Index.INPUT_POSSIBLE_POWER), of(Index.VEHICLE_SPEED), of(Index.ACCELERATOR));
         view(R.id.cell_information, of(Index.MIN_CELL_VOLTAGE), calculated("CELL_AVG", Index.SUM_OF_CELL_VOLTAGES),
                 of(Index.MAX_CELL_VOLTAGE), calculated("CELL_DIF", Index.MAX_CELL_VOLTAGE, Index.MIN_CELL_VOLTAGE));
     }

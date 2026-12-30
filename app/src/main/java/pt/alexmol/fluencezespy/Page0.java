@@ -16,6 +16,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.ProgressBar;
+import android.widget.TextView;
 
 import pt.alexmol.fluencezespy.KangooSignals.Index;
 
@@ -49,6 +50,13 @@ public class Page0 extends PageFragment {
         //they are close together at the symbol of the health
         int[] texts = {R.id.batkm_0, R.id.totalkwh_0, R.id.health_0, R.id.ah_0};
         for (int id : texts) limitTextSize(v.findViewById(id));
+
+        //two groups stand side by side in the table, larger texts push the values out of the screen
+        ViewGroup table = v.findViewById(R.id.battery_grid_0);
+        for (int i = 0; i < table.getChildCount(); i++) {
+            View cell = table.getChildAt(i);
+            if (cell instanceof TextView) limitTextSize((TextView) cell);
+        }
 
         //opens the cell voltages
         v.findViewById(R.id.buttonbatterycell).setOnClickListener(new View.OnClickListener() {
@@ -187,12 +195,11 @@ public class Page0 extends PageFragment {
     //the scrolled text
     private void showList(KangooValues car) {
 
-        setText(R.id.battemp_0, "Temperatures: "
-                + KangooValues.text(car.batterySensor(Index.BATTERY_TEMPERATURE_1), 0, "") + "/"
-                + KangooValues.text(car.batterySensor(Index.BATTERY_TEMPERATURE_2), 0, "") + "/"
-                + KangooValues.text(car.batterySensor(Index.BATTERY_TEMPERATURE_3), 0, "") + "/"
-                + KangooValues.text(car.batterySensor(Index.BATTERY_TEMPERATURE_4), 0, "C") + ", Min: "
-                + KangooValues.text(car.batterySensor(Index.MIN_BATTERY_TEMPERATURE), 0, "C"));
+        setText(R.id.battemp_0, "T1: " + KangooValues.text(car.batterySensor(Index.BATTERY_TEMPERATURE_1), 0, "")
+                + ", T2: " + KangooValues.text(car.batterySensor(Index.BATTERY_TEMPERATURE_2), 0, "")
+                + ", T3: " + KangooValues.text(car.batterySensor(Index.BATTERY_TEMPERATURE_3), 0, "")
+                + ", T4: " + KangooValues.text(car.batterySensor(Index.BATTERY_TEMPERATURE_4), 0, "")
+                + ", Min: " + KangooValues.text(car.batterySensor(Index.MIN_BATTERY_TEMPERATURE), 0, ""));
         setText(R.id.maxinputpower_0, "Max Input Power: " + KangooValues.text(car.inputPossiblePower(), 1, "kW"));
         setText(R.id.maxoutputpower_0, "Max Output Power: " + KangooValues.text(car.outputPossiblePower(), 1, "kW"));
 
@@ -200,18 +207,17 @@ public class Page0 extends PageFragment {
         if (KangooValues.isKnown(car.lifetimeConsumption())) {
             average += getResources().getStringArray(R.array.units_array)[MainActivity.tipounidades];
         }
-        setText(R.id.totcharged_0, "Battery Life: " + car.count(Index.LIFETIME_ENERGY, "kWh") + "\n"
-                + "Average since new: " + average);
-
-        setText(R.id.bat_data_0,
-                "IR: " + car.count(Index.INTERNAL_RESISTANCE, "m\u2126") + "\n" +
-                "Ah Degradation: " + KangooValues.text(car.percent(Index.DEGRADATION_CAPACITY), 2, "%") + "\n" +
-                "IR Degradation: " + KangooValues.text(car.percent(Index.DEGRADATION_RESISTANCE), 2, "%") + "\n" +
-                "Slow Charges: " + car.count(Index.NORMAL_CHARGES) + "\n" +
-                "Quick Charges: " + car.count(Index.QUICK_CHARGES) + "\n" +
-                "Full Charges: " + car.count(Index.FULL_CHARGES) + "\n" +
-                "Partial Charges: " + car.count(Index.PARTIAL_CHARGES) + "\n" +
-                "Insulation: " + KangooValues.text(car.insulationResistance(), 2, "M\u2126"));
+        //one view per value, the labels are in the layout, see battery_grid_0
+        setText(R.id.batlife_0, car.count(Index.LIFETIME_ENERGY, "kWh"));
+        setText(R.id.batavg_0, average);
+        setText(R.id.batir_0, car.count(Index.INTERNAL_RESISTANCE, "m\u2126"));
+        setText(R.id.batahdeg_0, KangooValues.text(car.percent(Index.DEGRADATION_CAPACITY), 2, "%"));
+        setText(R.id.batirdeg_0, KangooValues.text(car.percent(Index.DEGRADATION_RESISTANCE), 2, "%"));
+        setText(R.id.batins_0, KangooValues.text(car.insulationResistance(), 2, "M\u2126"));
+        setText(R.id.chgslow_0, car.count(Index.NORMAL_CHARGES));
+        setText(R.id.chgquick_0, car.count(Index.QUICK_CHARGES));
+        setText(R.id.chgfull_0, car.count(Index.FULL_CHARGES));
+        setText(R.id.chgpart_0, car.count(Index.PARTIAL_CHARGES));
 
         int level = car.insulationFailureLevel();
         String alarms = "";
@@ -230,14 +236,7 @@ public class Page0 extends PageFragment {
                 + "SW: " + car.count(Index.LBC_SOFTWARE) + " Ed: " + car.count(Index.LBC_EDITION)
                 + " Cal: " + car.count(Index.LBC_CALIBRATION));
 
-        //the bars of the capacity on the dashboard
-        double capacityMeter = car.percent(Index.DEGRADATION_METER);
-        String capacityText = "Capacity Meter: " + KangooValues.text(capacityMeter, 2, "%");
-        if (KangooValues.isKnown(capacityMeter)) {
-            int bars = capacityMeter > 85.0 ? 12 : (int) (capacityMeter / (85.0 / 11.0));
-            capacityText += " " + bars + "/12 bars";
-        }
-        setText(R.id.capacitymeter_0, capacityText);
+        setText(R.id.capacitymeter_0, "Capacity Meter: " + KangooValues.text(car.percent(Index.DEGRADATION_METER), 2, "%"));
         setText(R.id.kcapl_0, "KCAPL: " + KangooValues.text(car.percent(Index.KCAPL_TO_BE_UPDATED), 2, "%"));
     }
 }

@@ -97,7 +97,7 @@ public class KangooSignalsTest {
 
         //TDB
         sample("2118", "05611800B26EAAAA", 119, 45678);
-        sample("2110", "1013611000200000" + "2100000000000000" + "2200000000000000", 299, 1);
+        sample("2110", "1013611000200000" + "2100000000000000" + "2200000000000000", 237, 1);
         sample("2119", "0461192EE0AAAAAA", 235, 12000);
         sample("211A", "03611A07AAAAAAAA", 236, 7);
 
@@ -241,12 +241,49 @@ public class KangooSignalsTest {
                 "PEB 223018 5 1 MINUTE", "PEB 22302B 5 1 MINUTE", "PEB 22302C 5 1 MINUTE"), table);
     }
 
+    @Test
+    public void lampForALowBatteryIsOneBit() {
+        assertEquals("2110", KangooSignals.LOW_BATTERY_LAMP.data);
+        assertEquals(1, KangooSignals.LOW_BATTERY_LAMP.signals.size());
+        KangooSignals.Signal lamp = KangooSignals.LOW_BATTERY_LAMP.signals.get(0);
+        assertEquals(KangooSignals.EVENT_OFFSET + KangooSignals.Index.LOW_BATTERY_LAMP, lamp.event);
+        assertEquals("4 2 1", lamp.firstByte + " " + lamp.bitOffset + " " + lamp.bitCount);
+        //the turtle and the announcements share it
+        assertTrue(KangooSignals.REQUESTS.contains(KangooSignals.LOW_BATTERY_LAMP));
+        int requests = 0;
+        for (List<KangooSignals.Request> list : Arrays.asList(KangooSignals.REQUESTS, KangooSignals.LOGGED_ONLY)) {
+            for (KangooSignals.Request request : list) {
+                if (request.ecu == KangooSignals.Ecu.TDB && request.data.equals("2110")) requests++;
+            }
+        }
+        assertEquals(1, requests);
+    }
+
     //their answers are only logged
     @Test
     public void loggedOnlyRequestsReadWithoutSignals() {
         for (KangooSignals.Request request : KangooSignals.LOGGED_ONLY) {
             assertTrue(request.data, UdsResponse.isReadRequest(request.data));
             assertTrue(request.data, request.signals.isEmpty());
+        }
+    }
+
+    //heating and cooling (D22), all of them without a view
+    @Test
+    public void onlyLogsTheRequestsForHeatingAndCooling() {
+        List<String> expected = Arrays.asList("2233A7 TEN_SECONDS", "223348 TEN_SECONDS", "22343B MINUTE",
+                "2233CC MINUTE", "223434 ONCE", "2233A5 ONCE", "2233A9 ONCE");
+        List<String> logged = new ArrayList<String>();
+        for (KangooSignals.Request request : KangooSignals.LOGGED_ONLY) {
+            String text = request.data + " " + request.cycle;
+            if (!expected.contains(text)) continue;
+            logged.add(text);
+            assertEquals(request.data, KangooSignals.Ecu.EVC, request.ecu);
+            assertEquals(request.data, 4, request.minLength);
+        }
+        assertEquals(expected, logged);
+        for (KangooSignals.Request request : KangooSignals.REQUESTS) {
+            for (String text : expected) assertFalse(text, text.startsWith(request.data + " "));
         }
     }
 
