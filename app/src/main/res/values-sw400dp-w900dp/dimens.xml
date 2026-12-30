@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- long display in landscape, the column is wide enough again -->
+    <dimen name="fonte_tabela">15sp</dimen>
+</resources>

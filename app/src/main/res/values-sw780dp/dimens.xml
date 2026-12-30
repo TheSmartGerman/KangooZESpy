@@ -5,6 +5,8 @@
     <dimen name="fonte_normal2">24sp</dimen>
     <dimen name="fonte_grande">32sp</dimen>
     <dimen name="fonte_pequena">19sp</dimen>
+    <dimen name="fonte_tabela">16sp</dimen>
+    <dimen name="fonte_detalhe">13sp</dimen>
     <dimen name="fonte_muitopequena">14sp</dimen>
     <dimen name="altura_seta">40dp</dimen>
     <dimen name="altura_bateria">58dp</dimen>

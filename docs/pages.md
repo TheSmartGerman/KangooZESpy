@@ -125,7 +125,7 @@ A tap on the battery ("Tap Info") opens the [cells](#cells).
 
 | Value | Meaning |
 |---|---|
-| Temperatures | the four sensors and the lowest temperature |
+| Temperatures | the four sensors T1 to T4 and the lowest temperature |
 | Max Input Power, Max Output Power | what the battery can take and give at the moment |
 | Battery Life | energy over the life of the battery |
 | Average since new | consumption since the car was new. Calculated, and too low as soon as the counter in the car has stopped at 9,999 kWh. |
@@ -134,7 +134,7 @@ A tap on the battery ("Tap Info") opens the [cells](#cells).
 | Slow, quick, full, partial charges | counters of the battery controller |
 | Battery Swaps | counter of the car minus 1, as it includes the first battery. Not checked at a car with a swapped battery. |
 | LBC, SW, Ed, Cal | part number and software of the battery controller |
-| Capacity Meter | the 12 bars of the capacity, calculated by the app |
+| Capacity Meter | coefficient of the battery controller for the capacity |
 | Alarms | insulation failure or battery failure, only visible if there is one |
 
 ## Journal

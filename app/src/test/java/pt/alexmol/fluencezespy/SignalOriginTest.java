@@ -75,12 +75,19 @@ public class SignalOriginTest {
         assertEquals("7bb:2101:SOC", SignalOrigin.ofView(R.id.soc_0).get(0).details());
     }
 
-    //the origins have to match the lines of Page0.showList()
+    //the origins have to match the values of Page0.showList()
     @Test
-    public void linesOfTheListHaveTheirOrigin() {
-        assertEquals(Arrays.asList("7bb:2101:HV_R", "7bb:2161:DEG_AH", "7bb:2161:DEG_R", "7bb:2166:CHG_SLOW",
-                "7bb:2166:CHG_QUICK", "7bb:2166:CHG_FULL", "7bb:2166:CHG_PART", "7ec:2233ee:ISO_R"), labels(R.id.bat_data_0));
-        assertEquals(Arrays.asList("7bb:2161:BAT_KWH", "calc:LIFE_AVG"), labels(R.id.totcharged_0));
+    public void valuesOfTheBatteryTableHaveTheirOrigin() {
+        assertEquals(Arrays.asList("7bb:2161:BAT_KWH"), labels(R.id.batlife_0));
+        assertEquals(Arrays.asList("calc:LIFE_AVG"), labels(R.id.batavg_0));
+        assertEquals(Arrays.asList("7bb:2101:HV_R"), labels(R.id.batir_0));
+        assertEquals(Arrays.asList("7bb:2161:DEG_AH"), labels(R.id.batahdeg_0));
+        assertEquals(Arrays.asList("7bb:2161:DEG_R"), labels(R.id.batirdeg_0));
+        assertEquals(Arrays.asList("7ec:2233ee:ISO_R"), labels(R.id.batins_0));
+        assertEquals(Arrays.asList("7bb:2166:CHG_SLOW"), labels(R.id.chgslow_0));
+        assertEquals(Arrays.asList("7bb:2166:CHG_QUICK"), labels(R.id.chgquick_0));
+        assertEquals(Arrays.asList("7bb:2166:CHG_FULL"), labels(R.id.chgfull_0));
+        assertEquals(Arrays.asList("7bb:2166:CHG_PART"), labels(R.id.chgpart_0));
     }
 
     private static List<String> tapped(int view, int line, int lines, boolean rangeAsEnergy) {
@@ -91,7 +98,7 @@ public class SignalOriginTest {
 
     @Test
     public void aTapOnALineOnlyShowsThisLine() {
-        assertEquals(Arrays.asList("7bb:2166:CHG_SLOW"), tapped(R.id.bat_data_0, 3, 8, false));
+        assertEquals(Arrays.asList("7bb:2166:CHG_SLOW"), tapped(R.id.chgslow_0, 0, 1, false));
         //only one of the two alarms is there, the text does not say which one
         assertEquals(Arrays.asList("7ec:22330c:ISO_FAIL", "42e:18-19:HV_FAIL"), tapped(R.id.hvbatfail_0, 0, 1, false));
         assertEquals(9, tapped(R.id.lbc_0, 1, 2, false).size());
