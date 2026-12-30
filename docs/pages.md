@@ -183,4 +183,8 @@ Every bar is the voltage of one of the 96 cells. The scale adapts to the highest
 | Green | the battery controller is balancing the cell (shunt active) |
 | Red | low: 30 mV or more below the average of all cells, or below 3.0 V. These limits are a choice of the app. |
 
-The line "Low cells" names the numbers of the red ones. Under load the voltages differ more, so compare them while the car is parked. The app reads the bars only once a minute, but the values above them more often, so the two can differ.
+The blue line shows what the voltages depend on: power, current and voltage of the battery, the highest power that the battery allows (Max Out, Max In), the speed and the accelerator. Power and current are negative while the car regenerates or charges.
+
+The line "Low cells" names the numbers of the red ones. Under load the voltages differ more, so compare them while the car is parked. While this page is open, the app reads the bars about every second or two (estimated, not yet measured at a car), otherwise only once a minute.
+
+To have time for that, the app reads only what this page needs while it is open: the cells, the battery, the state of charge, the key, the speed and the accelerator. All other values keep their last state, for example the temperatures, the range, the consumption, eco mode, the odometer and the journal, and the highest powers of the drive can be missed. They are read again after you leave the page. In "Diagnostic data" these values are missing for that time as well, except what limits the power. The [warnings and the announcement of the battery power](settings.md#cell-warnings) go on. For a recording that shows the course of every cell, open this page before you start to drive.

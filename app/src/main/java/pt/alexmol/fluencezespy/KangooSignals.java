@@ -355,10 +355,28 @@ final class KangooSignals {
     //only if the user wants to hear the battery power, see CellAlarm.isPowerWanted()
     static final Request LAMPS = new Request(Ecu.TDB, "2110", 19, Cycle.TEN_SECONDS, bits(Index.LOW_BATTERY_LAMP, 4, 2, 1));
 
+    //Accelerator and speed are only valid together with the key.
+    private static final Request KEY_STATE = new Request(Ecu.EVC, "22200E", 4, Cycle.SECOND, bits(Index.KEY_STATE, 4, 7, 1));
+    static final Request CELLS_1 = new Request(Ecu.LBC, "2141", 126, Cycle.MINUTE, cellVoltages(0, 62));
+    static final Request CELLS_2 = new Request(Ecu.LBC, "2142", 74, Cycle.MINUTE, cellVoltages(62, 34));
+    private static final Request CELL_SHUNTS = new Request(Ecu.LBC, "2107", 26, Cycle.MINUTE, cellShunts());
+
     static final List<Request> REQUESTS = createRequests();
+
+    //All that is read while the page Cells is open, see BTELMAsyncTask.setCellsFirst(). The voltages of the cells
+    //are then read every second, the others as often as before.
+    static final List<Request> CELLS_FIRST = Collections.unmodifiableList(Arrays.asList(
+            SPEED, ACCELERATOR, KEY_STATE, BATTERY_MAIN, CELL_LIMITS, CELLS_1, CELLS_2, CELL_SHUNTS));
 
     //The lists of the charges. The same position means the same charge only if all were read between two charges.
     static final List<Request> JOURNAL = journalRequests();
+
+    //What limits the power, only logged. Also read while the page Cells is open, as it explains the voltages.
+    static final List<Request> POWER_LIMITS = Collections.unmodifiableList(Arrays.asList(
+            new Request(Ecu.EVC, "22320A", 4, Cycle.FIVE_SECONDS),      //available discharge power
+            new Request(Ecu.EVC, "222246", 5, Cycle.FIVE_SECONDS),      //highest torque available
+            new Request(Ecu.EVC, "223448", 5, Cycle.FIVE_SECONDS),      //the same after the limit of the eco mode
+            new Request(Ecu.EVC, "22205B", 4, Cycle.TEN_SECONDS)));     //limp home
 
     //Only sent while the traffic is logged, to settle open points of docs/signals-kangoo.md (D9, D10, D13, D14, D16-D21).
     //They come after all others and are left out in the high speed mode, as the driving values go first.
@@ -368,11 +386,7 @@ final class KangooSignals {
             new Request(Ecu.EVC, "222026", 4, Cycle.FIVE_SECONDS),
             new Request(Ecu.EVC, "223464", 4, Cycle.FIVE_SECONDS),      //brake pedal ratio
             new Request(Ecu.EVC, "22222B", 4, Cycle.FIVE_SECONDS),      //parking brake
-            //what limits the power
-            new Request(Ecu.EVC, "22320A", 4, Cycle.FIVE_SECONDS),      //available discharge power
-            new Request(Ecu.EVC, "222246", 5, Cycle.FIVE_SECONDS),      //highest torque available
-            new Request(Ecu.EVC, "223448", 5, Cycle.FIVE_SECONDS),      //the same after the limit of the eco mode
-            new Request(Ecu.EVC, "22205B", 4, Cycle.TEN_SECONDS),       //limp home
+            POWER_LIMITS.get(0), POWER_LIMITS.get(1), POWER_LIMITS.get(2), POWER_LIMITS.get(3),
             //to compare them with the broadcast frames
             new Request(Ecu.EVC, "223045", 5, Cycle.MINUTE),            //motor speed, 1F8
             new Request(Ecu.EVC, "223451", 5, Cycle.MINUTE),            //range, 654
@@ -418,7 +432,7 @@ final class KangooSignals {
         list.add(POWER_TRAIN_CURRENT);
         list.add(new Request(Ecu.PEB, "22300E", 5, Cycle.ALWAYS, signed(Index.DC_HIGH_VOLTAGE, 4, 16)));
 
-        list.add(new Request(Ecu.EVC, "22200E", 4, Cycle.SECOND, bits(Index.KEY_STATE, 4, 7, 1)));
+        list.add(KEY_STATE);
         list.add(ECO_MODE);
         //cruise control and speed limiter
         list.add(new Request(Ecu.EVC, "22204C", 4, Cycle.SECOND, bits(Index.CRUISE_STATE, 4, 5, 3)));
@@ -459,9 +473,9 @@ final class KangooSignals {
                 unsigned(Index.NORMAL_CHARGES, 5, 16),
                 unsigned(Index.FULL_CHARGES, 7, 16),
                 unsigned(Index.PARTIAL_CHARGES, 9, 16)));
-        list.add(new Request(Ecu.LBC, "2141", 126, Cycle.MINUTE, cellVoltages(0, 62)));
-        list.add(new Request(Ecu.LBC, "2142", 74, Cycle.MINUTE, cellVoltages(62, 34)));
-        list.add(new Request(Ecu.LBC, "2107", 26, Cycle.MINUTE, cellShunts()));
+        list.add(CELLS_1);
+        list.add(CELLS_2);
+        list.add(CELL_SHUNTS);
         list.add(new Request(Ecu.LBC, "2180", 26, Cycle.MINUTE,
                 unsigned(Index.LBC_PART_NUMBER, 3, 32),
                 unsigned(Index.LBC_PART_NUMBER_END, 7, 8),

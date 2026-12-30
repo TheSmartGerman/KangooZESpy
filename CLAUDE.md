@@ -82,7 +82,7 @@ Read as rarely as the value allows (`Cycle`): every request slows down the speed
 - Java 8 language level, no Kotlin. Add a new library only if it is really needed, and list it in `app/src/main/assets/third_party_licenses.txt`.
 - Keep protocol and calculation code free of Android classes, so that it can be tested on the JVM.
 - Keep changes small, and do not reformat code that you do not change.
-- The pictures of the cars, the battery and the power scale come from `tools/*.py`. Change the scripts, not the results.
+- The pictures of the cars, the battery and the power scale, and the symbols with a car, come from `tools/*.py`. Change the scripts, not the results.
 
 ## Branches
 

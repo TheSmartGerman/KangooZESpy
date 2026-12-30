@@ -348,6 +348,8 @@ final class SignalOrigin {
         //page "Cells", the bars have ofCell()
         view(R.id.battery_information, Index.SOC, Index.DASHBOARD_SOC, Index.STATE_OF_HEALTH, Index.PRESENT_FULL_CAPACITY,
                 Index.BATTERY_MILEAGE, Index.LIFETIME_ENERGY, Index.ODOMETER);
+        view(R.id.power_information, batteryPower, of(Index.BATTERY_CURRENT), of(Index.SUM_OF_CELL_VOLTAGES),
+                of(Index.OUTPUT_POSSIBLE_POWER), of(Index.INPUT_POSSIBLE_POWER), of(Index.VEHICLE_SPEED), of(Index.ACCELERATOR));
         view(R.id.cell_information, of(Index.MIN_CELL_VOLTAGE), calculated("CELL_AVG", Index.SUM_OF_CELL_VOLTAGES),
                 of(Index.MAX_CELL_VOLTAGE), calculated("CELL_DIF", Index.MAX_CELL_VOLTAGE, Index.MIN_CELL_VOLTAGE));
     }

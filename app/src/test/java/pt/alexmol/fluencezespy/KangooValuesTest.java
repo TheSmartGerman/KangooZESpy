@@ -311,6 +311,9 @@ public class KangooValuesTest {
 
         assertEquals("100km", KangooValues.distanceText(100.0, 0, false));
         assertEquals("62mi", KangooValues.distanceText(100.0, 0, true));
+        assertEquals("100km/h", KangooValues.speedText(100.0, false));
+        assertEquals("62mph", KangooValues.speedText(100.0, true));
+        assertEquals("-", KangooValues.speedText(Double.NaN, false));
     }
 
     @Test
