@@ -34,7 +34,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Battery"
+                android:text="@string/battery_table_battery"
                 android:id="@+id/power_information"
                 android:textColor="#78BEFF"
                 android:textSize="@dimen/fonte_normal"

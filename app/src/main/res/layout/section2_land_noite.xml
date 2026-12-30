@@ -394,8 +394,10 @@
                 android:textStyle="bold"
                 android:visibility="invisible" />
 
+            <!-- px on purpose: Page2 scales the whole dashboard -->
             <ImageView
                 android:id="@+id/service_2"
+                tools:ignore="PxUsage"
                 android:layout_width="90px"
                 android:layout_height="90px"
                 android:layout_gravity="top|center_horizontal"
@@ -408,6 +410,7 @@
 
             <ImageView
                 android:id="@+id/turtle_2"
+                tools:ignore="PxUsage"
                 android:layout_width="90px"
                 android:layout_height="90px"
                 android:layout_gravity="top|center_horizontal"
