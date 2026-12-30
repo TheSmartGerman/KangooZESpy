@@ -54,7 +54,8 @@ final class CellVoice {
             say(text, german);
             return;
         }
-        waitingText = text;
+        //a warning must not get lost while the voice starts
+        waitingText = waitingText == null ? text : waitingText + " " + text;
         waitingGerman = german;
         if (speech == null) speech = new TextToSpeech(context, status -> handler.post(() -> onStarted(status)));
     }

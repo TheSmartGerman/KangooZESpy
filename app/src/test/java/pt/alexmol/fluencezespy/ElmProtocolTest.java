@@ -10,6 +10,7 @@ import java.io.StringWriter;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.EnumSet;
 import java.util.List;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
@@ -860,6 +861,50 @@ public class ElmProtocolTest {
         }
         finally {
             CellAlarm.setWatching(false, false);
+        }
+    }
+
+    @Test
+    public void readsTheLampAndTheBatteryPowerIfWanted() {
+        List<String> logged = loggedCycles(1, false, null).get(0);
+        assertEquals(1, count(clusterRequests(null), "2110"));
+        TestElm elm = new TestElm();
+        runOneCycle(elm);
+        assertEquals(0, count(elm.requests(), "2110"));
+        try {
+            CellAlarm.setWatchingPower(true);
+            assertEquals(FAST_REQUESTS, secondCycle(true, 1000L));
+            assertFalse(CellAlarm.isWatched(KangooSignals.BATTERY_MAIN, EnumSet.of(KangooSignals.Cycle.SECOND)));
+            assertTrue(CellAlarm.isWatched(KangooSignals.BATTERY_MAIN, EnumSet.of(KangooSignals.Cycle.FIVE_SECONDS)));
+            assertFalse(CellAlarm.isWatched(KangooSignals.CELL_LIMITS, EnumSet.of(KangooSignals.Cycle.FIVE_SECONDS)));
+            elm = new TestElm();
+            assertValue(runOneCycle(elm), KangooSignals.EVENT_OFFSET + KangooSignals.Index.LOW_BATTERY_LAMP, 0);
+            assertEquals(1, count(elm.requests(), "2110"));
+            //not twice for the log
+            assertEquals(count(logged, "2110"), count(loggedCycles(1, false, null).get(0), "2110"));
+            assertEquals(Arrays.asList("022118"), clusterRequests("NO DATA\r\r>"));
+        }
+        finally {
+            CellAlarm.setWatchingPower(false);
+        }
+    }
+
+    //neither the page Cells nor the high speed mode may stop the announcements
+    @Test
+    public void goesOnReadingTheBatteryPowerInEachMode() {
+        for (boolean highSpeed : new boolean[]{false, true}) {
+            try {
+                CellAlarm.setWatchingPower(true);
+                List<String> all = new ArrayList<String>();
+                for (List<String> pass : passesWithCells(3, 99, 15, highSpeed, false).subList(3, 15)) all.addAll(pass);
+                int lamps = count(all, "2110");
+                assertTrue("lamp " + lamps, lamps >= 1 && lamps <= 2);
+                int powers = count(all, "2101");
+                assertTrue("power " + powers, highSpeed ? powers >= 2 && powers <= 3 : powers >= 11);
+            }
+            finally {
+                CellAlarm.setWatchingPower(false);
+            }
         }
     }
 

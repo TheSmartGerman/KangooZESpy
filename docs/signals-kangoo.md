@@ -269,6 +269,7 @@ The car counts as charging while the time to full charge is between 1 and 900 mi
   The lamp for a low traction battery fits a drive of 2026-12-30: the bit was 0 down to a dashboard SOC of 13 %, 1 from 12 to
   4 %, and changed all the time from about 3 %, probably because the lamp flashes then. It was never 1 in 15 other logs with
   25 % or more. The driver saw the lamp, but the times were not compared.
+  If the user wants to hear the battery power, the app reads `2110` every 10 s without the log too, also in the high speed mode.
   **The meaning of the others is not checked.**
 
   | Request | Min | Signal | Byte | Bits | Scaling | Unit |
@@ -280,7 +281,7 @@ The car counts as charging while the time to full charge is between 1 and 900 mi
   | 2111 | 52 | Oil change interval | 19 | 8 | *1000 | km |
   | | | Oil change interval | 20 | 8 | 1 | month |
   | | | Warning before the oil change | 21 | 8 | *100 | km |
-  | 2110 | 19 | Lamp for a low traction battery | 4 | bit 2 | 1 = on | - |
+  | 2110 | 19 | Lamp for a low traction battery, index 137 | 4 | bit 2 | 1 = on | - |
   | | | Driver door | 6 | bit 6 | 1 = open | - |
   | | | Low beam, high beam, only one of them at a time | 7 | bits 6, 7 | 1 = on | - |
 

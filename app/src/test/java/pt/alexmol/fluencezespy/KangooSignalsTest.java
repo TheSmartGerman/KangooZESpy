@@ -240,6 +240,16 @@ public class KangooSignalsTest {
                 "PEB 223018 5 1 MINUTE", "PEB 22302B 5 1 MINUTE", "PEB 22302C 5 1 MINUTE"), table);
     }
 
+    @Test
+    public void lampForALowBatteryIsOneBit() {
+        assertEquals("2110", KangooSignals.LAMPS.data);
+        assertEquals(1, KangooSignals.LAMPS.signals.size());
+        KangooSignals.Signal lamp = KangooSignals.LAMPS.signals.get(0);
+        assertEquals(KangooSignals.EVENT_OFFSET + KangooSignals.Index.LOW_BATTERY_LAMP, lamp.event);
+        assertEquals("4 2 1", lamp.firstByte + " " + lamp.bitOffset + " " + lamp.bitCount);
+        assertFalse(KangooSignals.REQUESTS.contains(KangooSignals.LAMPS));
+    }
+
     //their answers are only logged
     @Test
     public void loggedOnlyRequestsReadWithoutSignals() {

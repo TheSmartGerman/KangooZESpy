@@ -93,6 +93,7 @@ final class KangooSignals {
         static final int ODOMETER = 19;                         //km, of the instrument cluster (D1), not of the battery
         static final int SERVICE_DISTANCE = 135;                //km until the next service, of the instrument cluster (D16)
         static final int SERVICE_MONTHS = 136;                  //months until the next service
+        static final int LOW_BATTERY_LAMP = 137;                //1 = on, of the instrument cluster (D16)
         static final int EVC_ODOMETER = 196;                    //km, counter of the EVC, only for the journal (D1)
 
         //inverter and DC/DC converter
@@ -350,6 +351,9 @@ final class KangooSignals {
     static final Request ECO_MODE = new Request(Ecu.EVC, "223452", 4, Cycle.SECOND, bits(Index.ECO_MODE, 4, 7, 1));
     static final Request POWER_TRAIN_CURRENT = new Request(Ecu.PEB, "22301D", 5, Cycle.ALWAYS,
             signed(Index.POWER_TRAIN_CURRENT, 4, 16));
+
+    //only if the user wants to hear the battery power, see CellAlarm.isPowerWanted()
+    static final Request LAMPS = new Request(Ecu.TDB, "2110", 19, Cycle.TEN_SECONDS, bits(Index.LOW_BATTERY_LAMP, 4, 2, 1));
 
     //Accelerator and speed are only valid together with the key.
     private static final Request KEY_STATE = new Request(Ecu.EVC, "22200E", 4, Cycle.SECOND, bits(Index.KEY_STATE, 4, 7, 1));
