@@ -98,8 +98,11 @@ public class Page1 extends PageFragment {
         charging.setImageDrawable(MainActivity.car.charging(getActivity(), MainActivity.noite));
 
         ImageView odometer = view(R.id.imageodo);
-        odometer.setImageDrawable(getResources().getDrawable(
-                MainActivity.MilesModeMain ? R.drawable.odometer_mi : R.drawable.odometer_km));
+        if (MainActivity.MilesModeMain) {
+            odometer.setImageResource(MainActivity.noite ? R.drawable.odometer_mi_night : R.drawable.odometer_mi);
+        } else {
+            odometer.setImageResource(MainActivity.noite ? R.drawable.odometer_km_night : R.drawable.odometer_km);
+        }
     }
 
     //step of the poll task, only visible in debug mode

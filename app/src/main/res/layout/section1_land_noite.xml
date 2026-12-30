@@ -96,7 +96,7 @@
                 android:layout_height="@dimen/altura_range"
                 android:id="@+id/range_icon_1"
 
-                android:src="@drawable/range"
+                android:src="@drawable/range_night"
                 android:scaleType="fitEnd"
                 android:layout_below="@+id/odokm_1"
                 android:layout_centerHorizontal="true"
@@ -106,7 +106,7 @@
                 android:layout_width="@dimen/largura_range"
                 android:layout_height="@dimen/altura_range"
                 android:id="@+id/imageodo"
-                android:src="@drawable/odometer_km"
+                android:src="@drawable/odometer_km_night"
                 android:scaleType="fitCenter"
                 android:layout_alignParentTop="true"
                 android:layout_centerHorizontal="true" />

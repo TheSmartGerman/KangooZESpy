@@ -6391,19 +6391,7 @@
             file="src/main/res/drawable/health.png"/>
     </issue>
 
-    <issue
-        id="IconLocation"
-        message="Found bitmap drawable `res/drawable/odometer_km.png` in densityless folder">
-        <location
-            file="src/main/res/drawable/odometer_km.png"/>
-    </issue>
 
-    <issue
-        id="IconLocation"
-        message="Found bitmap drawable `res/drawable/odometer_mi.png` in densityless folder">
-        <location
-            file="src/main/res/drawable/odometer_mi.png"/>
-    </issue>
 
     <issue
         id="IconLocation"
@@ -6412,12 +6400,6 @@
             file="src/main/res/drawable/outside.png"/>
     </issue>
 
-    <issue
-        id="IconLocation"
-        message="Found bitmap drawable `res/drawable/range.png` in densityless folder">
-        <location
-            file="src/main/res/drawable/range.png"/>
-    </issue>
 
     <issue
         id="IconLocation"

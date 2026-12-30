@@ -53,4 +53,4 @@ The debug version shows the origin of a value when you tap it.
 
 ## Pictures
 
-The pictures of the Kangoo Transporter, the Kangoo Maxi and the traction battery are own drawings. `python tools/car_pictures.py` writes them as vector drawables. It also writes the palettes and styles for the colours to `values/car_colours.xml`. The settings select vehicle, colour and tint, `CarPicture` puts them together. `python tools/dash_pictures.py` draws the power scale of the Kangoo (up to 60 kW, orange from 44 kW) on the dashboard pictures of Fluence ZE Spy.
+The pictures of the Kangoo Transporter, the Kangoo Maxi and the traction battery are own drawings. `python tools/car_pictures.py` writes them as vector drawables. It also writes the palettes and styles for the colours to `values/car_colours.xml`. The settings select vehicle, colour and tint, `CarPicture` puts them together. `python tools/dash_pictures.py` draws the power scale of the Kangoo (up to 60 kW, orange from 44 kW) on the dashboard pictures of Fluence ZE Spy. `python tools/symbol_pictures.py` writes the small symbols of the page General that show the car, for day and night.
