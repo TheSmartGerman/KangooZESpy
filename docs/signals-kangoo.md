@@ -358,6 +358,28 @@ provides them, so they were removed.
 The EVC also has values for battery fans (`2233FE`, `22341E`, `22341F`). The 22 kWh battery has
 no active cooling, so this app does not query them.
 
+## Heating and cooling, D22
+
+Not every car has the same equipment: some only have an electric heater (PTC), some an air
+conditioning, some a heater that burns fuel. The app shows only `223347` and the water temperature. These requests of
+the EVC are only read while the traffic is logged, and are not shown: the first two every 10 s, the next two once per
+minute, and the equipment once per connection. **None of them was checked at a car.**
+
+| Request | Min | Signal | Byte | Bits | Scaling | Unit |
+|---|---|---|---|---|---|---|
+| 2233A7 | 4 | Estimated power consumption of the compressor | 4 | 8 | *25 | W |
+| 223348 | 4 | PTC request | 4 | 8 | 1 | % |
+| 22343B | 4 | State of the compressor (0 = invalid, 1 = off, 2 = starting, 3 = on) | 4 | bits 6..7 | 1 | - |
+| 2233CC | 4 | Relay of the fuel heater (1 = requested) | 4 | bit 7 | 1 | - |
+| 223434 | 4 | PTC (0 = none, 1 = heats water, 2 = heats air) | 4 | bits 6..7 | 1 | - |
+| 2233A5 | 4 | Compressor (0 = none, 1 = Denso ES27) | 4 | bits 6..7 | 1 | - |
+| 2233A9 | 4 | Fuel heater (0 = none, 1 = Eberspächer Hydronic 2) | 4 | bits 6..7 | 1 | - |
+
+Open is whether `223347` already includes the compressor. Its name speaks of the heater, but its internal name may
+stand for the whole thermal comfort. If it does not, "HV loads" is too low while the air conditioning runs. If it does,
+adding `2233A7` would count it twice. No value for the power or the fuel consumption of the fuel heater was found, and a
+heater that was fitted later is probably unknown to the EVC.
+
 ## Calculated by the app
 
 `DriveStatistics` and `KangooValues` derive these from the values above. They are not read from the car:

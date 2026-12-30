@@ -536,7 +536,7 @@ public class ElmProtocolTest {
         for (KangooSignals.Request request : KangooSignals.LOGGED_ONLY) {
             if (request.cycle == KangooSignals.Cycle.ONCE) once.add(request);
         }
-        assertEquals(4, once.size());
+        assertEquals(7, once.size());
         //only one cycle per second is reported, so there can be more than one pass between two of them
         List<String> all = new ArrayList<String>();
         for (List<String> cycle : loggedCycles(3, false, null)) all.addAll(cycle);
@@ -551,6 +551,18 @@ public class ElmProtocolTest {
         }
         assertEquals(1, count(all, once.get(0).data));
         assertEquals(1, count(all, once.get(1).data));
+    }
+
+    @Test
+    public void readsHeatingAndCoolingOnlyForTheLog() {
+        List<String> logged = loggedCycles(1, false, null).get(0);
+        TestElm elm = new TestElm();
+        runOneCycle(elm);
+        for (String data : Arrays.asList("2233A7", "223348", "22343B", "2233CC")) {
+            assertEquals(data, 1, count(logged, data));
+            assertEquals(data, 0, count(elm.requests(), data));
+        }
+        for (String data : Arrays.asList("223434", "2233A5", "2233A9")) assertEquals(data, 0, count(elm.requests(), data));
     }
 
     //also without a log, but not again in the next cycles
