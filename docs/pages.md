@@ -183,4 +183,6 @@ Every bar is the voltage of one of the 96 cells. The scale adapts to the highest
 | Green | the battery controller is balancing the cell (shunt active) |
 | Red | low: 30 mV or more below the average of all cells, or below 3.0 V. These limits are a choice of the app. |
 
+The blue line shows what the voltages depend on: power, current and voltage of the battery, the highest power that the battery allows (Max Out, Max In), the speed and the accelerator. Power and current are negative while the car regenerates or charges.
+
 The line "Low cells" names the numbers of the red ones. Under load the voltages differ more, so compare them while the car is parked. The app reads the bars only once a minute, but the values above them more often, so the two can differ.

@@ -69,6 +69,10 @@ public class BatteryVoltages extends AppCompatActivity implements MyBus.Listener
         cellWarningBar = new CellWarningBar(this);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
 
+        //the chart needs the space
+        PageFragment.limitTextSize((TextView) findViewById(R.id.battery_information));
+        PageFragment.limitTextSize((TextView) findViewById(R.id.power_information));
+
         mBarChart = (BarChart) findViewById(R.id.chart);
         setUpChart();
 
@@ -263,6 +267,16 @@ public class BatteryVoltages extends AppCompatActivity implements MyBus.Listener
                 + "OdoBat:" + KangooValues.distanceText(car.batteryMileage(), 0, miles) + " / "
                 + car.count(Index.LIFETIME_ENERGY, "kWh") + "    "
                 + "OdoCar:" + KangooValues.distanceText(car.odometer(), 0, miles));
+
+        //What the voltages depend on. The power is negative while regenerating or charging.
+        ((TextView) findViewById(R.id.power_information)).setText(
+                "Battery:" + KangooValues.text(car.batteryPower(), 1, "kW") + "    "
+                + KangooValues.text(car.batteryCurrent(), 0, "A") + "    "
+                + KangooValues.text(car.packVoltage(), 0, "V") + "    "
+                + "Max\u00a0Out:" + KangooValues.text(car.outputPossiblePower(), 1, "kW") + "    "
+                + "Max\u00a0In:" + KangooValues.text(car.inputPossiblePower(), 1, "kW") + "    "
+                + "Speed:" + KangooValues.speedText(car.speed(), miles) + "    "
+                + "Accel:" + KangooValues.text(car.accelerator(), 0, "%"));
 
         ((TextView) findViewById(R.id.cell_information)).setText(
                 KangooValues.text(car.lowestCell(), 3, "V") + "      "
