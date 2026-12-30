@@ -134,7 +134,8 @@ public class Page0 extends PageFragment {
         setVisible(R.id.seta_0, visible);
         if (!visible) return;
 
-        if (arrowAreaWidth == NOT_MEASURED) {
+        //0 as long as the page has no size yet, measured again with the next value
+        if (arrowAreaWidth <= 0) {
             View area = view(R.id.esqbateria);
             area.requestLayout();
             arrowAreaWidth = area.getWidth();
