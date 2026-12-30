@@ -22,15 +22,15 @@ Read [Very important](../README.md#very-important) first. Do not operate the app
 
 ## Pages
 
-- **Driving:** speed, power of the motor, state of charge, range, consumption, eco mode, kickdown, cruise control and speed limiter, and why the car refuses to start, for example because the charging cable is plugged in.
+- **Driving:** speed, power of the motor, state of charge, range, consumption, eco mode, kickdown, cruise control and speed limiter, why the car refuses to start, for example because the charging cable is plugged in, and symbols for a service that is due and for the low battery lamp of the car.
 - **General:** the temperatures, the 12 V supply, the charger, the odometer, the last four characters of the vehicle identification number, and the next service and inspection.
 - **Battery:** state of charge and state of health, cell voltages with their spread, battery temperatures, the number of charges and the battery's own distance counter, which differs from the odometer after a battery swap.
 - **Journal:** the last ten charges, the consumption between them and the last five refused starts, which the car stores itself.
-- **Cells:** the voltages of all 96 cells as a chart. It opens with a tap on the battery.
+- **Cells:** the voltages of all 96 cells as a chart, with power, speed and accelerator above it. It opens with a tap on the battery. While it is open, the app reads the cells much more often and [most other values not at all](pages.md#cells).
 
 [Pages](pages.md) explains every value, symbol and colour.
 
-Two functions are off or empty at first: [warnings](settings.md#cell-warnings) of a low cell voltage or a large cell difference while driving, also spoken, and [reminders](settings.md#service-and-inspection-dates) of your next service and inspection.
+Three functions are off or empty at first: [warnings](settings.md#cell-warnings) of a low cell voltage or a large cell difference while driving, also spoken, the spoken power that the battery can give while the low battery lamp is on, and [reminders](settings.md#service-and-inspection-dates) of your next service and inspection.
 
 Phones show one page at a time, tablets [three of them](pages.md#tablet-view). There is a day and a night mode, and the units can be changed to miles. [Settings](settings.md) explains every option.
 
@@ -58,7 +58,7 @@ At the tested car the setup of the adapter took less than 1 second, the state of
 
 ## High speed mode
 
-The lightning icon at the top turns the high speed mode on (red and blue) and off (white). The app then only reads the values that change quickly: speed, motor speed, power, kickdown, pedals and the available energy, while charging also the main values of the battery with the state of charge, and the highest and lowest cell if a [cell warning](settings.md#cell-warnings) is on. This leaves more time for the speed and the power needle.
+The lightning icon at the top turns the high speed mode on (red and blue) and off (white). The app then only reads the values that change quickly: speed, motor speed, power, kickdown, pedals and the available energy, while charging also the main values of the battery with the state of charge, and the highest and lowest cell if a [cell warning](settings.md#cell-warnings) is on. The announcement of the battery power also needs the low battery lamp and the battery. This leaves more time for the speed and the power needle.
 
 All other values keep their last state and are not marked as old, for example the temperatures, the cell voltages, eco mode, cruise control and, while driving, the state of charge. The mode needs a connection to the adapter and is off again after each new connection.
 

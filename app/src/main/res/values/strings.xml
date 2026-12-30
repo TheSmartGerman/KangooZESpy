@@ -59,6 +59,26 @@
     <string name="service_own">My service date</string>
     <string name="service_at_odometer">or at odometer</string>
     <string name="inspection">Inspection</string>
+    <string name="no_value">-</string>
+    <string name="battery_table_temperatures">Temperatures [°C]</string>
+    <string name="battery_table_battery">Battery</string>
+    <string name="battery_table_charges">Charges</string>
+    <string name="battery_table_life">Battery Life</string>
+    <string name="battery_table_slow">Slow</string>
+    <string name="battery_table_average">Average since new</string>
+    <string name="battery_table_quick">Quick</string>
+    <string name="battery_table_ir">IR</string>
+    <string name="battery_table_full">Full</string>
+    <string name="battery_table_ah_degradation">Ah Degradation</string>
+    <string name="battery_table_partial">Partial</string>
+    <string name="battery_table_ir_degradation">IR Degradation</string>
+    <string name="battery_table_insulation">Insulation</string>
+    <!-- first line of the page Cells: SoC, SoC of the dashboard, SoH, capacity, odometer of the battery, its energy, odometer of the car -->
+    <string name="cells_battery">"SoC:%1$s    Dash SoC:%2$s    SoH:%3$s    %4$s    OdoBat:%5$s / %6$s    OdoCar:%7$s"</string>
+    <!-- power, current and voltage of the battery, highest power out and in, speed, accelerator -->
+    <string name="cells_power">"Battery:%1$s    %2$s    %3$s    Max\u00a0Out:%4$s    Max\u00a0In:%5$s    Speed:%6$s    Accel:%7$s"</string>
+    <!-- lowest, mean and highest cell, difference -->
+    <string name="cells_voltages">"%1$s      %2$s      %3$s      %4$s"</string>
     <string name="cell_setting">Cell warnings</string>
     <string name="cell_low_setting">Warn if a cell voltage is low</string>
     <string name="cell_difference_setting">Warn if the cells differ</string>

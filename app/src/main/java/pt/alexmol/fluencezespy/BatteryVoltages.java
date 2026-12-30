@@ -261,30 +261,30 @@ public class BatteryVoltages extends AppCompatActivity implements MyBus.Listener
         KangooValues car = new KangooValues(MainActivity.valoresmemorizados);
         boolean miles = MainActivity.MilesModeMain;
 
-        ((TextView) findViewById(R.id.battery_information)).setText(
-                "SoC:" + KangooValues.text(car.soc(), 2, "%") + "    "
-                + "Dash SoC:" + KangooValues.text(car.dashboardSoc(), 0, "%") + "    "
-                + "SoH:" + KangooValues.text(car.stateOfHealth(), 1, "%") + "    "
-                + KangooValues.text(car.capacity(), 3, "Ah") + "    "
-                + "OdoBat:" + KangooValues.distanceText(car.batteryMileage(), 0, miles) + " / "
-                + car.count(Index.LIFETIME_ENERGY, "kWh") + "    "
-                + "OdoCar:" + KangooValues.distanceText(car.odometer(), 0, miles));
+        ((TextView) findViewById(R.id.battery_information)).setText(getString(R.string.cells_battery,
+                KangooValues.text(car.soc(), 2, "%"),
+                KangooValues.text(car.dashboardSoc(), 0, "%"),
+                KangooValues.text(car.stateOfHealth(), 1, "%"),
+                KangooValues.text(car.capacity(), 3, "Ah"),
+                KangooValues.distanceText(car.batteryMileage(), 0, miles),
+                car.count(Index.LIFETIME_ENERGY, "kWh"),
+                KangooValues.distanceText(car.odometer(), 0, miles)));
 
         //What the voltages depend on. The power is negative while regenerating or charging.
-        ((TextView) findViewById(R.id.power_information)).setText(
-                "Battery:" + KangooValues.text(car.batteryPower(), 1, "kW") + "    "
-                + KangooValues.text(car.batteryCurrent(), 0, "A") + "    "
-                + KangooValues.text(car.packVoltage(), 0, "V") + "    "
-                + "Max\u00a0Out:" + KangooValues.text(car.outputPossiblePower(), 1, "kW") + "    "
-                + "Max\u00a0In:" + KangooValues.text(car.inputPossiblePower(), 1, "kW") + "    "
-                + "Speed:" + KangooValues.speedText(car.speed(), miles) + "    "
-                + "Accel:" + KangooValues.text(car.accelerator(), 0, "%"));
+        ((TextView) findViewById(R.id.power_information)).setText(getString(R.string.cells_power,
+                KangooValues.text(car.batteryPower(), 1, "kW"),
+                KangooValues.text(car.batteryCurrent(), 0, "A"),
+                KangooValues.text(car.packVoltage(), 0, "V"),
+                KangooValues.text(car.outputPossiblePower(), 1, "kW"),
+                KangooValues.text(car.inputPossiblePower(), 1, "kW"),
+                KangooValues.speedText(car.speed(), miles),
+                KangooValues.text(car.accelerator(), 0, "%")));
 
-        ((TextView) findViewById(R.id.cell_information)).setText(
-                KangooValues.text(car.lowestCell(), 3, "V") + "      "
-                + KangooValues.text(car.meanCell(), 3, "V") + "      "
-                + KangooValues.text(car.highestCell(), 3, "V") + "      "
-                + KangooValues.text(car.cellDifference(), 0, "mV"));
+        ((TextView) findViewById(R.id.cell_information)).setText(getString(R.string.cells_voltages,
+                KangooValues.text(car.lowestCell(), 3, "V"),
+                KangooValues.text(car.meanCell(), 3, "V"),
+                KangooValues.text(car.highestCell(), 3, "V"),
+                KangooValues.text(car.cellDifference(), 0, "mV")));
     }
 
 

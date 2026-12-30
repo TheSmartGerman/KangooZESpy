@@ -58,7 +58,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Temperatures [°C]"
+                        android:text="@string/battery_table_temperatures"
                         android:textColor="#000000"
                         android:textSize="@dimen/fonte_tabela"
                         android:textStyle="bold" />
@@ -67,7 +67,7 @@
                         android:id="@+id/battemp_0"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="-"
+                        android:text="@string/no_value"
                         android:textColor="#000000"
                         android:textSize="@dimen/fonte_tabela" />
 
@@ -124,128 +124,142 @@
 
                         <TextView
                             android:layout_columnSpan="2"
-                            android:text="Battery"
+                            android:text="@string/battery_table_battery"
                             android:textColor="#000000"
                             android:textStyle="bold"
                             android:textSize="@dimen/fonte_tabela" />
 
                         <TextView
                             android:layout_columnSpan="2"
-                            android:paddingLeft="8dp"
-                            android:text="Charges"
+                            android:paddingStart="8dp"
+                            android:paddingEnd="0dp"
+                            android:text="@string/battery_table_charges"
                             android:textColor="#000000"
                             android:textStyle="bold"
                             android:textSize="@dimen/fonte_tabela" />
 
                         <TextView
-                            android:text="Battery Life"
+                            android:text="@string/battery_table_life"
                             android:textColor="#000000"
                             android:textSize="@dimen/fonte_tabela" />
 
                         <TextView
                             android:id="@+id/batlife_0"
-                            android:paddingLeft="12dp"
-                            android:text="-"
+                            android:paddingStart="12dp"
+                            android:paddingEnd="0dp"
+                            android:text="@string/no_value"
                             android:textColor="#000000"
                             android:textSize="@dimen/fonte_tabela" />
 
                         <TextView
-                            android:text="Slow"
-                            android:paddingLeft="8dp"
+                            android:text="@string/battery_table_slow"
+                            android:paddingStart="8dp"
+                            android:paddingEnd="0dp"
                             android:textColor="#000000"
                             android:textSize="@dimen/fonte_tabela" />
 
                         <TextView
                             android:id="@+id/chgslow_0"
-                            android:paddingLeft="12dp"
-                            android:text="-"
+                            android:paddingStart="12dp"
+                            android:paddingEnd="0dp"
+                            android:text="@string/no_value"
                             android:textColor="#000000"
                             android:textSize="@dimen/fonte_tabela" />
 
                         <TextView
-                            android:text="Average since new"
+                            android:text="@string/battery_table_average"
                             android:textColor="#000000"
                             android:textSize="@dimen/fonte_tabela" />
 
                         <TextView
                             android:id="@+id/batavg_0"
-                            android:paddingLeft="12dp"
-                            android:text="-"
+                            android:paddingStart="12dp"
+                            android:paddingEnd="0dp"
+                            android:text="@string/no_value"
                             android:textColor="#000000"
                             android:textSize="@dimen/fonte_tabela" />
 
                         <TextView
-                            android:text="Quick"
-                            android:paddingLeft="8dp"
+                            android:text="@string/battery_table_quick"
+                            android:paddingStart="8dp"
+                            android:paddingEnd="0dp"
                             android:textColor="#000000"
                             android:textSize="@dimen/fonte_tabela" />
 
                         <TextView
                             android:id="@+id/chgquick_0"
-                            android:paddingLeft="12dp"
-                            android:text="-"
+                            android:paddingStart="12dp"
+                            android:paddingEnd="0dp"
+                            android:text="@string/no_value"
                             android:textColor="#000000"
                             android:textSize="@dimen/fonte_tabela" />
 
                         <TextView
-                            android:text="IR"
+                            android:text="@string/battery_table_ir"
                             android:textColor="#000000"
                             android:textSize="@dimen/fonte_tabela" />
 
                         <TextView
                             android:id="@+id/batir_0"
-                            android:paddingLeft="12dp"
-                            android:text="-"
+                            android:paddingStart="12dp"
+                            android:paddingEnd="0dp"
+                            android:text="@string/no_value"
                             android:textColor="#000000"
                             android:textSize="@dimen/fonte_tabela" />
 
                         <TextView
-                            android:text="Full"
-                            android:paddingLeft="8dp"
+                            android:text="@string/battery_table_full"
+                            android:paddingStart="8dp"
+                            android:paddingEnd="0dp"
                             android:textColor="#000000"
                             android:textSize="@dimen/fonte_tabela" />
 
                         <TextView
                             android:id="@+id/chgfull_0"
-                            android:paddingLeft="12dp"
-                            android:text="-"
+                            android:paddingStart="12dp"
+                            android:paddingEnd="0dp"
+                            android:text="@string/no_value"
                             android:textColor="#000000"
                             android:textSize="@dimen/fonte_tabela" />
 
                         <TextView
-                            android:text="Ah Degradation"
+                            android:text="@string/battery_table_ah_degradation"
                             android:textColor="#000000"
                             android:textSize="@dimen/fonte_tabela" />
 
                         <TextView
                             android:id="@+id/batahdeg_0"
-                            android:paddingLeft="12dp"
-                            android:text="-"
+                            android:paddingStart="12dp"
+                            android:paddingEnd="0dp"
+                            android:text="@string/no_value"
                             android:textColor="#000000"
                             android:textSize="@dimen/fonte_tabela" />
 
                         <TextView
-                            android:text="Partial"
-                            android:paddingLeft="8dp"
+                            android:text="@string/battery_table_partial"
+                            android:paddingStart="8dp"
+                            android:paddingEnd="0dp"
                             android:textColor="#000000"
                             android:textSize="@dimen/fonte_tabela" />
 
                         <TextView
                             android:id="@+id/chgpart_0"
-                            android:paddingLeft="12dp"
-                            android:text="-"
+                            android:paddingStart="12dp"
+                            android:paddingEnd="0dp"
+                            android:text="@string/no_value"
                             android:textColor="#000000"
                             android:textSize="@dimen/fonte_tabela" />
 
                         <TextView
-                            android:text="IR Degradation"
+                            android:text="@string/battery_table_ir_degradation"
                             android:textColor="#000000"
                             android:textSize="@dimen/fonte_tabela" />
 
                         <TextView
                             android:id="@+id/batirdeg_0"
-                            android:paddingLeft="12dp"
-                            android:text="-"
+                            android:paddingStart="12dp"
+                            android:paddingEnd="0dp"
+                            android:text="@string/no_value"
                             android:textColor="#000000"
                             android:textSize="@dimen/fonte_tabela" />
 
@@ -258,14 +272,15 @@
                             android:layout_height="0dp" />
 
                         <TextView
-                            android:text="Insulation"
+                            android:text="@string/battery_table_insulation"
                             android:textColor="#000000"
                             android:textSize="@dimen/fonte_tabela" />
 
                         <TextView
                             android:id="@+id/batins_0"
-                            android:paddingLeft="12dp"
-                            android:text="-"
+                            android:paddingStart="12dp"
+                            android:paddingEnd="0dp"
+                            android:text="@string/no_value"
                             android:textColor="#000000"
                             android:textSize="@dimen/fonte_tabela" />
 

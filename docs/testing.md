@@ -36,7 +36,9 @@ If the icon stays yellow, use the debug version: switch the key on while parked,
 
 These points are still open, so they help most:
 
-- Page General: do "Service (car)" and the months fit to the page about the next service in the trip computer of the car?
+- Page General: do "Service (car)" and the months fit to the page about the next service in the trip computer of the car? So far only 0 months was seen, which means that less than a month is left.
+- Page Driving with an almost empty battery: does the turtle appear together with the low battery lamp of the car, and does it turn orange-red while the lamp flashes? Do not empty the battery only for this test.
+- Announcement of the battery power, also with an almost empty battery
 - Journal: does a new charge appear after its end, with the right state of charge?
 - Battery Swaps: a car with a replaced battery
 - An adapter with WLAN on a longer drive

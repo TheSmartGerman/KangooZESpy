@@ -83,7 +83,8 @@ The app can warn of a weak cell of the high voltage battery while driving. Every
 
 - **The limits are a choice of the app, not of Renault.** They come from one car with a 22 kWh battery:
   - On normal drives in December the lowest cell stayed above 3.3 V and the difference below 110 mV, also at full throttle with a cold battery. There would have been no warning.
-  - On a drive down to 0 % on the dashboard the difference was already about 300 mV at 3 %. Close to 0 % the lowest cell fell to 3.0 V. Both warnings would have come. Between 27 % and 3 % nothing was measured.
+  - On a drive down to 0 % on the dashboard the difference was already about 300 mV at 3 %. Close to 0 % the lowest cell fell to 3.0 V. Both warnings would have come.
+  - On another drive the lowest cell was at 3.49 V and the difference at 65 mV with 20 % on the dashboard, and at 3.03 to 3.20 V and up to 208 mV with 10 to 15 %.
 - The warning comes after three measurements in a row, usually within a few seconds, and only while the car moves. It ends when the voltage is 0.05 V above the limit again, or the difference 20 mV below it.
 - The sliders of the debug version go up to 4.00 V and down to 20 mV. Such limits are passed in normal driving, they are only for testing the warning. The release version uses its own nearest limit instead.
 - [Where the warning is shown](pages.md#warning-of-the-cells)
@@ -105,7 +106,7 @@ All of them are optional, ✕ deletes an entry. They do not change anything in t
 | My service date | the day of the next service | not set |
 | or at odometer | the odometer of the next service, as the dashboard shows it. If both are set, the one that comes first counts. | not set |
 | Inspection | the month of the next inspection. Only the month of the chosen day counts. The time left counts to the first day of the month, and it is overdue after the last one. | not set |
-| Remind me | when the [reminder](pages.md#general) in the app starts: 2, 4 or 8 weeks, or 500, 1000 or 2000 km before. "Never": no reminder, only the red colour when it is overdue. | 4 weeks or 1000 km |
+| Remind me | when the [reminder](pages.md#general) in the app starts: 2, 4 or 8 weeks, or 500, 1000 or 2000 km before. "Never": no reminder, only the red colour when it is overdue, and for the service the [wrench](pages.md#driving) in the dial. | 4 weeks or 1000 km |
 | Also notify while the app is closed | Shows a notification of Android at the start of this time and once more when the date has come, about 9 o'clock. Android may delay it by some hours. The distance only counts up to the last odometer that the app has read. On Android 13 and newer it needs the permission for notifications. | off |
 
 The dates stay on the device. They are not in the diagnostic files.
