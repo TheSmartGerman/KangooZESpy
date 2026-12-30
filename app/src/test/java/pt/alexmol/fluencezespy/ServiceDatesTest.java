@@ -140,6 +140,20 @@ public class ServiceDatesTest {
     }
 
     @Test
+    public void tellsWhetherTheDateOrTheDistanceIsOver() {
+        ServiceDates dates = dates(SERVICE, 50000, null);
+        assertFalse(dates.isServiceDateOver(SERVICE));
+        assertTrue(dates.isServiceDateOver(SERVICE.plusDays(1)));
+        assertFalse(dates.isServiceDistanceOver(50000.0));
+        assertTrue(dates.isServiceDistanceOver(50001.0));
+        assertFalse(dates.isServiceDistanceOver(Double.NaN));
+
+        dates = dates(null, 0, null);
+        assertFalse(dates.isServiceDateOver(SERVICE));
+        assertFalse(dates.isServiceDistanceOver(50000.0));
+    }
+
+    @Test
     public void readsWhatItHasStored() {
         assertEquals(SERVICE, ServiceDates.parseDate(ServiceDates.store(SERVICE)));
         assertEquals(YearMonth.of(2027, 6), ServiceDates.parseMonth(ServiceDates.store(YearMonth.of(2027, 6))));

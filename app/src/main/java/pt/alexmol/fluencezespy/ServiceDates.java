@@ -134,6 +134,16 @@ final class ServiceDates {
         return byDistance != null && byDistance.level.compareTo(byDate.level) > 0 ? byDistance : byDate;
     }
 
+    //for the symbol in the dial, which only shows what is over
+    boolean isServiceDateOver(LocalDate today) {
+        return service != null && today.isAfter(service);
+    }
+
+    //false if the odometer is NaN, as it is not known
+    boolean isServiceDistanceOver(double odometer) {
+        return serviceOdometer != 0 && odometer > serviceOdometer;
+    }
+
     private Due serviceByDistance(double odometer, boolean miles) {
         String target = "at " + distance(serviceOdometer, miles);
         double left = serviceOdometer - odometer;

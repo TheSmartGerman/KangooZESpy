@@ -97,6 +97,7 @@ public class KangooSignalsTest {
 
         //TDB
         sample("2118", "05611800B26EAAAA", 119, 45678);
+        sample("2110", "1013611000200000" + "2100000000000000" + "2200000000000000", 299, 1);
         sample("2119", "0461192EE0AAAAAA", 235, 12000);
         sample("211A", "03611A07AAAAAAAA", 236, 7);
 
@@ -226,7 +227,7 @@ public class KangooSignalsTest {
                 "EVC 2233DC 6 1 TEN_SECONDS", "EVC 2233DD 6 1 TEN_SECONDS",
                 "EVC 2233DE 7 1 TEN_SECONDS", "EVC 223347 4 1 TEN_SECONDS",
                 "PEB 223013 5 1 TEN_SECONDS", "EVC 22336C 5 1 TEN_SECONDS", "TDB 2118 5 1 TEN_SECONDS",
-                "EVC 222006 6 1 MINUTE",
+                "EVC 222006 6 1 MINUTE", "TDB 2110 19 3 TEN_SECONDS",
                 "LBC 2104 16 3 MINUTE", "LBC 2161 24 4 MINUTE", "LBC 2166 10 2 MINUTE",
                 "LBC 2141 126 19 MINUTE", "LBC 2142 74 11 MINUTE", "LBC 2107 26 4 MINUTE",
                 "LBC 2180 26 4 MINUTE", "EVC 2181 21 4 MINUTE", "EVC 223307 4 1 MINUTE",

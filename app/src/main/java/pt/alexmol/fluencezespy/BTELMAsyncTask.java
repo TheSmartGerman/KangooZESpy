@@ -928,6 +928,8 @@ class BTELMAsyncTask implements MyBus.Listener {
     // Polling, see KangooSignals
     //****************************************************************************************
 
+    private LampWatch lamp = null;
+
     private static boolean isReady() {
         return mmSocket2 != null && mmSocket2.isConnected() && READYtoRW2;
     }
@@ -1075,7 +1077,20 @@ class BTELMAsyncTask implements MyBus.Listener {
         }
     }
 
+    //without an answer the lamp of the last connection must not stay on the screen
+    private void forgetOldLamp() {
+        long now = System.nanoTime() / 1000000L;
+        if (lamp != null && !lamp.isOutdated(now)) return;
+        lamp = new LampWatch(now);
+        publisher.publish(KangooSignals.Index.LOW_BATTERY_LAMP + KangooSignals.EVENT_OFFSET, KangooValues.UNKNOWN);
+    }
+
+    private boolean isLampWatched(Set<KangooSignals.Cycle> due) {
+        return !hsm && due.contains(KangooSignals.Cycle.SECOND) && lamp.isWatched(System.nanoTime() / 1000000L);
+    }
+
     private void sendRequests(Set<KangooSignals.Cycle> due) {
+        forgetOldLamp();
         //not counted in the high speed mode, which leaves them out
         if (due.contains(KangooSignals.Cycle.MINUTE) && !hsm && minutes++ % 10 == 0) {
             due.add(KangooSignals.Cycle.TEN_MINUTES);
@@ -1090,7 +1105,8 @@ class BTELMAsyncTask implements MyBus.Listener {
             if (isCancelled() || !isReady()) return;
             boolean watched = hsm && request == KangooSignals.CELL_LIMITS
                     && CellAlarm.isWanted(due.contains(KangooSignals.Cycle.SECOND),
-                            due.contains(KangooSignals.Cycle.FIVE_SECONDS));
+                            due.contains(KangooSignals.Cycle.FIVE_SECONDS))
+                    || request == KangooSignals.LOW_BATTERY_LAMP && isLampWatched(due);
             if (!due.contains(request.cycle) && !watched && !postponed.contains(request)) continue;
             if (firstPass && request.postponed) {
                 postponed.add(request);
@@ -1167,6 +1183,10 @@ class BTELMAsyncTask implements MyBus.Listener {
 
     //returns whether the ECU answered, also if it refused the request
     private boolean send(KangooSignals.Request request) {
+        if (request == KangooSignals.LOW_BATTERY_LAMP) {
+            return send(request, (event, value) ->
+                    publisher.publish(event, lamp.update(value == 1, System.nanoTime() / 1000000L)));
+        }
         return send(request, publisher);
     }
 

@@ -128,6 +128,7 @@ drive at a car on 2026-12-23, except for those marked "not checked" and the poin
 | Request | Min | Signal | Byte | Bits | Scaling | Unit | Index | Sources |
 |---|---|---|---|---|---|---|---|---|
 | 2118 | 5 | General odometer, see D1 | 3 | 24 | 1 | km | 19 | X |
+| 2110 | 19 | Lamp for a low traction battery, see D16 | 4 | bit 2 | 1 = lit at the moment | - | 199 | X |
 | 2119 | 4 | Distance until the next service, see D16 | 3 | 16 | 1 | km | 135 | X |
 | 211A | 3 | Time until the next service, see D16 | 3 | 8 | 1 | month | 136 | X |
 
@@ -260,8 +261,8 @@ The car counts as charging while the time to full charge is between 1 and 900 mi
   the odometer of the dashboard (see D1), lights and the driver door. It also covers cars with an engine, so
   it speaks of an oil change, and it marks these requests as not available without a diagnostic session. The
   app never starts one. It shows the odometer, `2118`, and the remaining distance and time until the service, `2119` and
-  `211A`, which it reads every 10 min. The others are only read while the traffic is logged, once per
-  minute (`2110` every 10 s). If there is no answer to one of them, it leaves out the cluster until the next minute. At the
+  `211A`, which it reads every 10 min, and the lamp for a low traction battery in `2110`, every 10 s. The others are only read
+  while the traffic is logged, once per minute. If there is no answer to one of them, it leaves out the cluster until the next minute. At the
   car the cluster answered all of them without a session. Confirmed on a drive: the low beam and the high beam.
   `2119` went down by 1 with each km, so it is the remaining distance. `211A`
   was always 0 months. It is not known whether that means "due" or "not known", so the app shows the number without a
@@ -269,6 +270,10 @@ The car counts as charging while the time to full charge is between 1 and 900 mi
   The lamp for a low traction battery fits a drive of 2026-12-30: the bit was 0 down to a dashboard SOC of 13 %, 1 from 12 to
   4 %, and changed all the time from about 3 %, probably because the lamp flashes then. It was never 1 in 15 other logs with
   25 % or more. The driver saw the lamp, but the times were not compared.
+  The page Driving shows it as a turtle. The bit only tells whether the lamp is lit at the moment. So the app reads it every second from
+  the first time it is lit until 15 s after the last time, and takes three changes within 10 s as flashing (`LampWatch`). **Not checked
+  at a car: whether the app sees the flashing.** The lamp stands for a low battery. It is not known whether the car limits the power at the same
+  time, see D21. A replay has only one value every 10 s if the log is from an older version, so it never shows the flashing.
   **The meaning of the others is not checked.**
 
   | Request | Min | Signal | Byte | Bits | Scaling | Unit |
@@ -280,8 +285,7 @@ The car counts as charging while the time to full charge is between 1 and 900 mi
   | 2111 | 52 | Oil change interval | 19 | 8 | *1000 | km |
   | | | Oil change interval | 20 | 8 | 1 | month |
   | | | Warning before the oil change | 21 | 8 | *100 | km |
-  | 2110 | 19 | Lamp for a low traction battery | 4 | bit 2 | 1 = on | - |
-  | | | Driver door | 6 | bit 6 | 1 = open | - |
+  | 2110 | 19 | Driver door | 6 | bit 6 | 1 = open | - |
   | | | Low beam, high beam, only one of them at a time | 7 | bits 6, 7 | 1 = on | - |
 
 - **D17, lights, brake, indicators and doors:** the EVC, LBC and PEB do not have them, but two other ECUs do,

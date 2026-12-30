@@ -312,6 +312,12 @@ class SimulatedElmTransport implements ElmTransport {
         return elapsedMillis() / 1000.0;
     }
 
+    //only to show the symbol, it does not fit the state of charge
+    private boolean lowBatteryLamp() {
+        double time = cycleSeconds();
+        return time >= 60.0 && time < 90.0 || time >= 90.0 && time < 120.0 && (int) time % 2 == 0;
+    }
+
     //within the cycle of driving and charging
     private double cycleSeconds() {
         return seconds() % 180.0;
@@ -692,8 +698,8 @@ class SimulatedElmTransport implements ElmTransport {
                 return new Response(request, 17).bytes();
             case "2111":        //interval: 20 * 1000 km, 12 months, warning 15 * 100 km before
                 return new Response(request, 52).put(19, 1, 20).put(20, 1, 12).put(21, 1, 15).bytes();
-            case "2110":        //speed, km/h
-                return new Response(request, 19).put(12, 2, Math.round(speed())).bytes();
+            case "2110":        //lamp for a low battery: on, then flashing with 1 s each; speed, km/h
+                return new Response(request, 19).put(4, 1, lowBatteryLamp() ? 0x20 : 0).put(12, 2, Math.round(speed())).bytes();
             default:
                 return null;
         }

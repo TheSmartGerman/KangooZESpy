@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A wrench and a clock: the date of the service is over. DialSymbols replaces black and white by the colours of the screen. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="56dp"
+    android:height="56dp"
+    android:viewportWidth="56"
+    android:viewportHeight="56">
+    <path
+        android:fillColor="#000000"
+        android:pathData="M0,28a28,28 0 1,0 56,0a28,28 0 1,0 -56,0Z" />
+    <group
+        android:translateX="8.5"
+        android:translateY="8.5"
+        android:scaleX="1.625"
+        android:scaleY="1.625">
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M21,6.5A5,5 0 0,1 14.4,11.2L7,18.6A2,2 0 0,1 4.2,18.6A2,2 0 0,1 4.2,15.8L11.6,8.4A5,5 0 0,1 17,2L14.4,4.8L14.9,7.4L17.5,7.9Z" />
+        <path
+            android:fillColor="#000000"
+            android:pathData="M10.9,17.5a6.6,6.6 0 1,0 13.2,0a6.6,6.6 0 1,0 -13.2,0Z" />
+        <path
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="1.7"
+            android:pathData="M12.6,17.5a4.9,4.9 0 1,0 9.8,0a4.9,4.9 0 1,0 -9.8,0Z" />
+        <path
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="1.5"
+            android:pathData="M17.5,14.5v3.3h2.5" />
+    </group>
+</vector>

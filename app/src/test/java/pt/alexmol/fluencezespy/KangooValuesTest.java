@@ -33,6 +33,19 @@ public class KangooValuesTest {
     }
 
     @Test
+    public void lampForALowBatteryNeedsTheKey() {
+        assertEquals(LampWatch.OFF, car.lowBatteryLamp());
+        raw[Index.LOW_BATTERY_LAMP] = LampWatch.FLASHING;
+        assertEquals(LampWatch.OFF, car.lowBatteryLamp());
+        raw[Index.KEY_STATE] = 1;
+        assertEquals(LampWatch.FLASHING, car.lowBatteryLamp());
+        raw[Index.LOW_BATTERY_LAMP] = LampWatch.ON;
+        assertEquals(LampWatch.ON, car.lowBatteryLamp());
+        raw[Index.LOW_BATTERY_LAMP] = KangooValues.UNKNOWN;
+        assertEquals(LampWatch.OFF, car.lowBatteryLamp());
+    }
+
+    @Test
     public void unknownValuesStayUnknown() {
         assertUnknown(car.soc());
         assertUnknown(car.packVoltage());

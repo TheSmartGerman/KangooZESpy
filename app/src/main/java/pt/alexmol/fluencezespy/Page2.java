@@ -36,6 +36,7 @@ public class Page2 extends PageFragment {
 
     private static boolean pageVisible;
 
+    private DialSymbols symbols = null;
     private final Handler handler = new Handler();
     private int size = 0;
     private boolean scaled = false;
@@ -96,6 +97,8 @@ public class Page2 extends PageFragment {
     @Override
     public void onResume() {
         super.onResume();
+        symbols = new DialSymbols(view(R.id.service_2), view(R.id.turtle_2),
+                ServiceReminder.load(getActivity()), MainActivity.noite);
         actpag2(MainActivity.valoresmemorizados);
 
         if (isTabletMode()) pageVisible = true;
@@ -238,6 +241,7 @@ public class Page2 extends PageFragment {
         setVisible(R.id.ready_2, car.isInverterOn());
         setVisible(R.id.eco_2, car.isEcoMode());
         setVisible(R.id.kickdown_2, car.isKickDown());
+        if (symbols != null) symbols.show(car);
         showCruise(car);
         PedalBar pedals = view(R.id.pedals_2);
         pedals.setPedals(car.brake(), car.isCoasting(), car.accelerator());
@@ -335,6 +339,10 @@ public class Page2 extends PageFragment {
         //12 px high, to the left and the right of the unit of the speed
         place(R.id.eco_2, scale, scale * -34f, scale * 92f - 6f);
         place(R.id.kickdown_2, scale, scale * 36f, scale * 92f - 6f);
+
+        //on the edge of the moon, 90 px high and five times as large in the layout
+        place(R.id.service_2, scale / 5f, scale * -40f, scale * 65.6f - 45f);
+        place(R.id.turtle_2, scale / 5f, scale * 40f, scale * 65.6f - 45f);
 
         //the bar takes the left part, the range the right one
         float barY = scale * 106f + growth / 20f;
