@@ -356,7 +356,7 @@ final class KangooSignals {
     //The lists of the charges. The same position means the same charge only if all were read between two charges.
     static final List<Request> JOURNAL = journalRequests();
 
-    //Only sent while the traffic is logged, to settle open points of docs/signals-kangoo.md (D9, D10, D13, D14, D16-D20).
+    //Only sent while the traffic is logged, to settle open points of docs/signals-kangoo.md (D9, D10, D13, D14, D16-D21).
     //They come after all others and are left out in the high speed mode, as the driving values go first.
     static final List<Request> LOGGED_ONLY = Collections.unmodifiableList(Arrays.asList(
             new Request(Ecu.EVC, "223446", 4, Cycle.FIVE_SECONDS),      //eco mode request, off during a kick down
@@ -364,6 +364,11 @@ final class KangooSignals {
             new Request(Ecu.EVC, "222026", 4, Cycle.FIVE_SECONDS),
             new Request(Ecu.EVC, "223464", 4, Cycle.FIVE_SECONDS),      //brake pedal ratio
             new Request(Ecu.EVC, "22222B", 4, Cycle.FIVE_SECONDS),      //parking brake
+            //what limits the power
+            new Request(Ecu.EVC, "22320A", 4, Cycle.FIVE_SECONDS),      //available discharge power
+            new Request(Ecu.EVC, "222246", 5, Cycle.FIVE_SECONDS),      //highest torque available
+            new Request(Ecu.EVC, "223448", 5, Cycle.FIVE_SECONDS),      //the same after the limit of the eco mode
+            new Request(Ecu.EVC, "22205B", 4, Cycle.TEN_SECONDS),       //limp home
             //to compare them with the broadcast frames
             new Request(Ecu.EVC, "223045", 5, Cycle.MINUTE),            //motor speed, 1F8
             new Request(Ecu.EVC, "223451", 5, Cycle.MINUTE),            //range, 654

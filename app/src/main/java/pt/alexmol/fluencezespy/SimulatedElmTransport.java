@@ -553,6 +553,14 @@ class SimulatedElmTransport implements ElmTransport {
                 return value(request, 1, 0);
             case "223464":      //brake pedal ratio, 0.01
                 return value(request, 1, 100);
+            case "22320A":      //available discharge power, 0.5 kW, as in 2101
+                return value(request, 1, 130);
+            case "222246":      //highest torque available, 0.03125 Nm from -1024: 200 Nm
+                return value(request, 2, 39168);
+            case "223448":      //the same after the limit of the eco mode: 150 Nm
+                return value(request, 2, ecoMode() ? 37568 : 39168);
+            case "22205B":      //limp home off
+                return value(request, 1, 0);
             case "222C2C":      //kick down, while the power is highest
                 return value(request, 1, power() > 40.0 ? 1 : 0);
             case "223452":      //eco mode, in the second minute

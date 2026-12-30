@@ -266,6 +266,9 @@ The car counts as charging while the time to full charge is between 1 and 900 mi
   `2119` went down by 1 with each km, so it is the remaining distance. `211A`
   was always 0 months. It is not known whether that means "due" or "not known", so the app shows the number without a
   colour. The highest number of both is taken as "no value", which is not checked either.
+  The lamp for a low traction battery fits a drive of 2026-12-30: the bit was 0 down to a dashboard SOC of 13 %, 1 from 12 to
+  4 %, and changed all the time from about 3 %, probably because the lamp flashes then. It was never 1 in 15 other logs with
+  25 % or more. The driver saw the lamp, but the times were not compared.
   **The meaning of the others is not checked.**
 
   | Request | Min | Signal | Byte | Bits | Scaling | Unit |
@@ -277,7 +280,8 @@ The car counts as charging while the time to full charge is between 1 and 900 mi
   | 2111 | 52 | Oil change interval | 19 | 8 | *1000 | km |
   | | | Oil change interval | 20 | 8 | 1 | month |
   | | | Warning before the oil change | 21 | 8 | *100 | km |
-  | 2110 | 19 | Driver door | 6 | bit 6 | 1 = open | - |
+  | 2110 | 19 | Lamp for a low traction battery | 4 | bit 2 | 1 = on | - |
+  | | | Driver door | 6 | bit 6 | 1 = open | - |
   | | | Low beam, high beam, only one of them at a time | 7 | bits 6, 7 | 1 = on | - |
 
 - **D17, lights, brake, indicators and doors:** the EVC, LBC and PEB do not have them, but two other ECUs do,
@@ -348,6 +352,23 @@ The car counts as charging while the time to full charge is between 1 and 900 mi
   |---|---|---|---|---|---|
   | 22343D | 43 | Numbers of the batteries of the last ten quick drops | 32 | 1 | - |
   | 223449 | 43 | Total vehicle distance at the last ten quick drops | 32 | *0.01 | km |
+
+- **D21, limit of the power:** on a drive of 2026-12-30 the battery was almost empty. It lowered its output possible power
+  (`2101`) from 87.5 to 4.1 kW, and allowed 60 kW again after some regeneration. But shortly after the dashboard SOC had reached 0 %
+  the battery never gave more than 15 kW, also with the accelerator at 90 to 100 %. So something else limited the
+  power, and it is not known what. These requests of the EVC are only read while the traffic is logged, the first three every
+  5 s and the last one every 10 s, and are not shown. **None of them was checked at a car.**
+
+  | Request | Min | Signal | Byte | Bits | Scaling | Unit |
+  |---|---|---|---|---|---|---|
+  | 22320A | 4 | Available discharge power | 4 | 8 | *0.5 | kW |
+  | 222246 | 5 | Highest effective torque available of the motor | 4 | 16 | *0.03125 - 1024 | Nm |
+  | 223448 | 5 | The same after the limit of the eco mode | 4 | 16 | *0.03125, see below | Nm |
+  | 22205B | 4 | Limp home (1 = active) | 4 | bit 7 | 1 | - |
+
+  The source gives no offset for `223448`. Without eco mode it should be equal to `222246`, which will show whether the offset is
+  missing there. The internal name of `22205B` speaks of the accelerator pedal, so it may only stand for a
+  failure of the pedal, not for an empty battery.
 
 ## Not used on the Kangoo
 
