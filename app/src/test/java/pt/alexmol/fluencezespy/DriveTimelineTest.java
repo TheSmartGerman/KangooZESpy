@@ -38,6 +38,18 @@ public class DriveTimelineTest {
         return answer(second, "743", "0221103", "1013611000000000", "21" + value + "000000000000", "2200000000000000");
     }
 
+    private DriveTimelineTest lamp(int second, boolean lit) {
+        return answer(second, "743", "0221103", "1013611000" + (lit ? "20" : "00") + "0000", "2100000000000000", "2200000000000000");
+    }
+
+    //0.01 kW
+    private DriveTimelineTest power(int second, int value) {
+        String hex = String.format(Locale.US, "%04X", value);
+        return answer(second, "79B", "0221018", "1035610100000000", "2100000000000000", "2200000000000000",
+                "23000000000000" + hex.substring(0, 2), "24" + hex.substring(2) + "000000000000",
+                "2500000000000000", "2600000000000000", "2700000000000000");
+    }
+
     //like "0 ECO 1-3", in seconds
     private String timeline() throws IOException {
         StringBuilder text = new StringBuilder();
@@ -64,13 +76,33 @@ public class DriveTimelineTest {
     @Test
     public void showsTheLights() throws IOException {
         lights(0, "00").lights(10, "02").lights(20, "02").lights(32, "01").lights(42, "02").kickDown(60, 0);
-        assertEquals("1 OFF 0-10, 1 LOW_BEAM 10-32, 1 HIGH_BEAM 32-42, 1 LOW_BEAM 42-52", timeline());
+        assertEquals("1 OFF 0-10, 1 LOW_BEAM 10-32, 1 HIGH_BEAM 32-42, 1 LOW_BEAM 42-52, 3 OFF 0-52", timeline());
     }
 
     @Test
     public void leavesOutTheStandby() throws IOException {
         cruise(0, 5).cruise(1, 4).cruise(2, 5).cruise(3, 2).cruise(4, 1).cruise(5, 0).cruise(6, 0);
         assertEquals("2 OFF 0-1, 2 CRUISE_CONTROL 1-2, 2 OFF 2-4, 2 SPEED_LIMITER 4-5, 2 OFF 5-6", timeline());
+    }
+
+    @Test
+    public void keepsTheLampWhileItFlashes() throws IOException {
+        lamp(0, false).lamp(10, true).lamp(20, false).lamp(30, true);
+        for (int second = 40; second <= 100; second += 10) lamp(second, false);
+        kickDown(120, 0);
+        assertEquals("1 OFF 0-110, 3 OFF 0-10, 3 BATTERY_LAMP 10-100, 3 OFF 100-110", timeline());
+    }
+
+    @Test
+    public void drawsTheReducedPowerOverTheLamp() throws IOException {
+        lamp(0, true).power(1, 8750).power(4, 4400).power(7, 4399).power(10, 400).power(13, 5000).lamp(14, true).kickDown(30, 0);
+        assertEquals("1 OFF 0-24, 3 BATTERY_LAMP 0-24, 3 REDUCED_POWER 7-13", timeline());
+    }
+
+    @Test
+    public void ignoresAnUnknownPower() throws IOException {
+        power(1, 0xFFFF).power(4, 0xFFFF).kickDown(10, 0);
+        assertEquals("", timeline());
     }
 
     @Test

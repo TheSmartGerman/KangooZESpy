@@ -211,6 +211,8 @@
     <string name="replay_high_beam">High beam</string>
     <string name="replay_cruise_control">Cruise control</string>
     <string name="replay_speed_limiter">Speed limiter</string>
+    <string name="replay_battery_lamp">Battery lamp</string>
+    <string name="replay_reduced_power">Reduced power</string>
     <string name="replay_none">No recorded drives on this device</string>
     <string name="replay_unreadable">No recorded drive in this file</string>
     <string name="replay_loading">Loading\u2026</string>

@@ -8,7 +8,7 @@ import android.text.Spanned;
 import android.text.style.ForegroundColorSpan;
 
 /**
- * Draws a DriveTimeline as three thin lines on a dark strip.
+ * Draws a DriveTimeline as four thin lines on a dark strip.
  */
 final class TimelinePainter {
 
@@ -60,6 +60,10 @@ final class TimelinePainter {
                 return 0xFFB2FF59;
             case SPEED_LIMITER:
                 return 0xFFFF9800;
+            case BATTERY_LAMP:
+                return 0xFFF8BBD0;
+            case REDUCED_POWER:
+                return 0xFFD500F9;
             default:
                 return 0xFF546066;
         }
@@ -73,6 +77,8 @@ final class TimelinePainter {
         add(text, context, DriveTimeline.State.HIGH_BEAM, R.string.replay_high_beam);
         add(text, context, DriveTimeline.State.CRUISE_CONTROL, R.string.replay_cruise_control);
         add(text, context, DriveTimeline.State.SPEED_LIMITER, R.string.replay_speed_limiter);
+        add(text, context, DriveTimeline.State.BATTERY_LAMP, R.string.replay_battery_lamp);
+        add(text, context, DriveTimeline.State.REDUCED_POWER, R.string.replay_reduced_power);
         return text;
     }
 
