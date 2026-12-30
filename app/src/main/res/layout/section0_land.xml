@@ -55,16 +55,84 @@
 
 
 
-                    <TextView
+                    <GridLayout
+                        android:id="@+id/temperature_grid_0"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textAppearance="?android:attr/textAppearanceMedium"
-                        android:text="Temperatures: Wait"
-                        android:id="@+id/battemp_0"
-                        android:textColor="#000000"
-                        android:layout_alignParentLeft="true"
-                        android:layout_alignParentStart="true"
-                        android:textSize="@dimen/fonte_normal" />
+                        android:columnCount="5">
+
+                        <TextView
+                            android:layout_columnSpan="5"
+                            android:text="Temperatures [°C]"
+                            android:textColor="#000000"
+                            android:textStyle="bold"
+                            android:textSize="@dimen/fonte_tabela" />
+
+                        <TextView
+                            android:paddingRight="16dp"
+                            android:text="T1"
+                            android:textColor="#000000"
+                            android:textSize="@dimen/fonte_tabela" />
+
+                        <TextView
+                            android:paddingRight="16dp"
+                            android:text="T2"
+                            android:textColor="#000000"
+                            android:textSize="@dimen/fonte_tabela" />
+
+                        <TextView
+                            android:paddingRight="16dp"
+                            android:text="T3"
+                            android:textColor="#000000"
+                            android:textSize="@dimen/fonte_tabela" />
+
+                        <TextView
+                            android:paddingRight="16dp"
+                            android:text="T4"
+                            android:textColor="#000000"
+                            android:textSize="@dimen/fonte_tabela" />
+
+                        <TextView
+                            android:paddingRight="16dp"
+                            android:text="Min."
+                            android:textColor="#000000"
+                            android:textSize="@dimen/fonte_tabela" />
+
+                        <TextView
+                            android:id="@+id/battemp1_0"
+                            android:paddingRight="16dp"
+                            android:text="-"
+                            android:textColor="#000000"
+                            android:textSize="@dimen/fonte_tabela" />
+
+                        <TextView
+                            android:id="@+id/battemp2_0"
+                            android:paddingRight="16dp"
+                            android:text="-"
+                            android:textColor="#000000"
+                            android:textSize="@dimen/fonte_tabela" />
+
+                        <TextView
+                            android:id="@+id/battemp3_0"
+                            android:paddingRight="16dp"
+                            android:text="-"
+                            android:textColor="#000000"
+                            android:textSize="@dimen/fonte_tabela" />
+
+                        <TextView
+                            android:id="@+id/battemp4_0"
+                            android:paddingRight="16dp"
+                            android:text="-"
+                            android:textColor="#000000"
+                            android:textSize="@dimen/fonte_tabela" />
+
+                        <TextView
+                            android:id="@+id/battemplow_0"
+                            android:paddingRight="16dp"
+                            android:text="-"
+                            android:textColor="#000000"
+                            android:textSize="@dimen/fonte_tabela" />
+                    </GridLayout>
 
 
                     <TextView
@@ -74,7 +142,7 @@
                         android:text="Max Input Power: Wait"
                         android:id="@+id/maxinputpower_0"
                         android:textColor="#000000"
-                        android:layout_below="@+id/battemp_0"
+                        android:layout_below="@+id/temperature_grid_0"
                         android:layout_alignParentLeft="true"
                         android:layout_alignParentStart="true"
                         android:textSize="@dimen/fonte_normal" />
@@ -111,33 +179,164 @@
 
 
 
-                    <TextView
+                    <GridLayout
+                        android:id="@+id/battery_grid_0"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textAppearance="?android:attr/textAppearanceMedium"
-                        android:text="Totalizer: Wait"
-                        android:id="@+id/totcharged_0"
-                        android:textColor="#000000"
-                        android:layout_below="@+id/maxoutputpower_0"
-                        android:layout_alignParentLeft="true"
-                        android:layout_alignParentStart="true"
-                        android:textSize="@dimen/fonte_normal" />
+                        android:columnCount="4">
+
+                        <TextView
+                            android:layout_columnSpan="2"
+                            android:text="Battery"
+                            android:textColor="#000000"
+                            android:textStyle="bold"
+                            android:textSize="@dimen/fonte_tabela" />
+
+                        <TextView
+                            android:layout_columnSpan="2"
+                            android:paddingLeft="8dp"
+                            android:text="Charges"
+                            android:textColor="#000000"
+                            android:textStyle="bold"
+                            android:textSize="@dimen/fonte_tabela" />
+
+                        <TextView
+                            android:text="Battery Life"
+                            android:textColor="#000000"
+                            android:textSize="@dimen/fonte_tabela" />
+
+                        <TextView
+                            android:id="@+id/batlife_0"
+                            android:paddingLeft="12dp"
+                            android:text="-"
+                            android:textColor="#000000"
+                            android:textSize="@dimen/fonte_tabela" />
+
+                        <TextView
+                            android:text="Slow"
+                            android:paddingLeft="8dp"
+                            android:textColor="#000000"
+                            android:textSize="@dimen/fonte_tabela" />
+
+                        <TextView
+                            android:id="@+id/chgslow_0"
+                            android:paddingLeft="12dp"
+                            android:text="-"
+                            android:textColor="#000000"
+                            android:textSize="@dimen/fonte_tabela" />
+
+                        <TextView
+                            android:text="Average since new"
+                            android:textColor="#000000"
+                            android:textSize="@dimen/fonte_tabela" />
+
+                        <TextView
+                            android:id="@+id/batavg_0"
+                            android:paddingLeft="12dp"
+                            android:text="-"
+                            android:textColor="#000000"
+                            android:textSize="@dimen/fonte_tabela" />
+
+                        <TextView
+                            android:text="Quick"
+                            android:paddingLeft="8dp"
+                            android:textColor="#000000"
+                            android:textSize="@dimen/fonte_tabela" />
+
+                        <TextView
+                            android:id="@+id/chgquick_0"
+                            android:paddingLeft="12dp"
+                            android:text="-"
+                            android:textColor="#000000"
+                            android:textSize="@dimen/fonte_tabela" />
+
+                        <TextView
+                            android:text="IR"
+                            android:textColor="#000000"
+                            android:textSize="@dimen/fonte_tabela" />
+
+                        <TextView
+                            android:id="@+id/batir_0"
+                            android:paddingLeft="12dp"
+                            android:text="-"
+                            android:textColor="#000000"
+                            android:textSize="@dimen/fonte_tabela" />
+
+                        <TextView
+                            android:text="Full"
+                            android:paddingLeft="8dp"
+                            android:textColor="#000000"
+                            android:textSize="@dimen/fonte_tabela" />
+
+                        <TextView
+                            android:id="@+id/chgfull_0"
+                            android:paddingLeft="12dp"
+                            android:text="-"
+                            android:textColor="#000000"
+                            android:textSize="@dimen/fonte_tabela" />
+
+                        <TextView
+                            android:text="Ah Degradation"
+                            android:textColor="#000000"
+                            android:textSize="@dimen/fonte_tabela" />
+
+                        <TextView
+                            android:id="@+id/batahdeg_0"
+                            android:paddingLeft="12dp"
+                            android:text="-"
+                            android:textColor="#000000"
+                            android:textSize="@dimen/fonte_tabela" />
+
+                        <TextView
+                            android:text="Partial"
+                            android:paddingLeft="8dp"
+                            android:textColor="#000000"
+                            android:textSize="@dimen/fonte_tabela" />
+
+                        <TextView
+                            android:id="@+id/chgpart_0"
+                            android:paddingLeft="12dp"
+                            android:text="-"
+                            android:textColor="#000000"
+                            android:textSize="@dimen/fonte_tabela" />
+
+                        <TextView
+                            android:text="IR Degradation"
+                            android:textColor="#000000"
+                            android:textSize="@dimen/fonte_tabela" />
+
+                        <TextView
+                            android:id="@+id/batirdeg_0"
+                            android:paddingLeft="12dp"
+                            android:text="-"
+                            android:textColor="#000000"
+                            android:textSize="@dimen/fonte_tabela" />
+
+                        <Space
+                            android:layout_width="0dp"
+                            android:layout_height="0dp" />
+
+                        <Space
+                            android:layout_width="0dp"
+                            android:layout_height="0dp" />
+
+                        <TextView
+                            android:text="Insulation"
+                            android:textColor="#000000"
+                            android:textSize="@dimen/fonte_tabela" />
+
+                        <TextView
+                            android:id="@+id/batins_0"
+                            android:paddingLeft="12dp"
+                            android:text="-"
+                            android:textColor="#000000"
+                            android:textSize="@dimen/fonte_tabela" />
+
+                    </GridLayout>
 
 
 
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:textAppearance="?android:attr/textAppearanceMedium"
-                        android:text="Battery Data: Wait"
-                        android:id="@+id/bat_data_0"
-                        android:textColor="#000000"
-                        android:layout_below="@+id/totcharged_0"
-                        android:layout_alignParentLeft="true"
-                        android:layout_alignParentStart="true"
-                        android:textSize="@dimen/fonte_normal"
-                        />
 
 
                     <TextView
@@ -147,7 +346,7 @@
                         android:text="Alarms: Wait"
                         android:id="@+id/hvbatfail_0"
                         android:textColor="#ff0000"
-                        android:layout_below="@+id/bat_data_0"
+                        android:layout_below="@+id/battery_grid_0"
                         android:layout_alignParentLeft="true"
                         android:layout_alignParentStart="true"
                         android:textSize="@dimen/fonte_normal" />
@@ -162,7 +361,7 @@
                         android:layout_below="@+id/hvbatfail_0"
                         android:layout_alignParentLeft="true"
                         android:layout_alignParentStart="true"
-                        android:textSize="@dimen/fonte_normal"
+                        android:textSize="@dimen/fonte_detalhe"
                         />
 
                     <TextView
@@ -175,7 +374,7 @@
                         android:layout_below="@+id/quickdrops_0"
                         android:layout_alignParentLeft="true"
                         android:layout_alignParentStart="true"
-                        android:textSize="@dimen/fonte_normal"
+                        android:textSize="@dimen/fonte_detalhe"
                         android:phoneNumber="false" />
 
 
@@ -188,7 +387,7 @@
                         android:layout_below="@+id/lbc_0"
                         android:layout_alignParentLeft="true"
                         android:layout_alignParentStart="true"
-                        android:textSize="@dimen/fonte_pequena"
+                        android:textSize="@dimen/fonte_detalhe"
                         android:singleLine="false" />
 
                     <TextView
@@ -200,7 +399,7 @@
                         android:layout_below="@+id/capacitymeter_0"
                         android:layout_alignParentLeft="true"
                         android:layout_alignParentStart="true"
-                        android:textSize="@dimen/fonte_pequena"
+                        android:textSize="@dimen/fonte_detalhe"
                         />
 
 
@@ -550,14 +749,20 @@
 
                     <TextView
                         android:id="@+id/dashsoc_0"
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:layout_above="@+id/soclabel_0"
                         android:layout_alignParentTop="true"
-                        android:layout_centerHorizontal="true"
-                        android:singleLine="true"
+                        android:layout_marginLeft="8dp"
+                        android:layout_marginRight="8dp"
+                        android:autoSizeMaxTextSize="40sp"
+                        android:autoSizeMinTextSize="8sp"
+                        android:autoSizeTextType="uniform"
+                        android:gravity="center"
+                        android:maxLines="1"
                         android:text="Dashboard SoC: -"
                         android:textColor="#000000"
-                        android:textSize="@dimen/fonte_pequena" />
+                        android:textStyle="bold" />
 
                     <TextView
                         android:id="@+id/soclabel_0"

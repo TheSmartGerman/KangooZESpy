@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- the column beside the cells is too narrow for the size of the portrait view -->
+    <dimen name="fonte_tabela">11sp</dimen>
+</resources>
