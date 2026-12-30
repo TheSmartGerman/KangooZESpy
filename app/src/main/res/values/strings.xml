@@ -190,6 +190,11 @@
     <string name="tap_info">Tap Info</string>
     <string name="eco_badge">ECO</string>
     <string name="kickdown_badge">KICK</string>
+    <string name="dial_service_time">Service date is over</string>
+    <string name="dial_service_distance">Service distance is over</string>
+    <string name="dial_service_both">Service date and distance are over</string>
+    <string name="dial_turtle">Lamp for a low battery is on</string>
+    <string name="dial_turtle_flashing">Lamp for a low battery flashes</string>
     <string name="pedal_brake">BRAKE</string>
     <string name="pedal_coasting">COAST</string>
     <string name="pedal_accelerator">ACCEL</string>

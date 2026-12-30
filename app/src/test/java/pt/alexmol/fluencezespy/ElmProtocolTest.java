@@ -240,7 +240,7 @@ public class ElmProtocolTest {
                 "79B 7BB 022101", "79B 7BB 022103", "7E4 7EC 0322332C",
                 "7E4 7EC 032233DC", "7E4 7EC 032233DD", "7E4 7EC 032233DE",
                 "7E4 7EC 03223347", "75A 77E 03223013", "7E4 7EC 0322336C", "743 763 022118",
-                "7E4 7EC 03222006",
+                "7E4 7EC 03222006", "743 763 022110",
                 "79B 7BB 022104", "79B 7BB 022161", "79B 7BB 022166", "79B 7BB 022141",
                 "79B 7BB 022142", "79B 7BB 022107",
                 "7E4 7EC 03223307", "7E4 7EC 0322330C", "7E4 7EC 032233B1", "7E4 7EC 032233EE",
@@ -251,6 +251,9 @@ public class ElmProtocolTest {
             String[] parts = request.split(" "); //request id, answer id, data
             //the settings are only sent if they change
             if (!ecu.equals(parts[0])) expected.addAll(Arrays.asList("atcra" + parts[1], "atsh" + parts[0]));
+            //for an answer of several frames, at the start it is set for the battery
+            if (parts[2].equals("022110")) expected.add("atfcsh743");
+            if (parts[2].equals("022104")) expected.add("atfcsh79B");
             ecu = parts[0];
             expected.add(parts[2]);
         }
@@ -462,6 +465,14 @@ public class ElmProtocolTest {
         assertEquals(expected, secondCycle(false, 10000L));
     }
 
+    //only then can the app see it flash
+    @Test
+    public void readsTheLampForALowBatteryEverySecondWhileItIsLit() {
+        assertEquals(0, count(secondCycle(false, 10000L), "2110"));
+        assertEquals(1, count(secondCycle(false, 65000L), "2110"));
+        assertEquals(0, count(secondCycle(true, 65000L), "2110"));
+    }
+
     //between all slower frames and requests
     @Test
     public void readsTheSpeedInBetween() {
@@ -594,7 +605,7 @@ public class ElmProtocolTest {
     //the other values must not wait for a cluster that does not answer
     @Test
     public void asksASilentClusterOnlyOnce() {
-        List<String> all = Arrays.asList("022118", "022119", "02211A", "02211C", "022113", "022111", "022110");
+        List<String> all = Arrays.asList("022118", "022110", "022119", "02211A", "02211C", "022113", "022111");
         assertEquals(all, clusterRequests(null));
         assertEquals(all, clusterRequests("037F2180AAAAAAAA\r\r>"));
         assertEquals(Arrays.asList("022118"), clusterRequests("NO DATA\r\r>"));
@@ -870,7 +881,7 @@ public class ElmProtocolTest {
         assertEquals(1, count(clusterRequests(null), "2110"));
         TestElm elm = new TestElm();
         runOneCycle(elm);
-        assertEquals(0, count(elm.requests(), "2110"));
+        assertEquals(1, count(elm.requests(), "2110"));
         try {
             CellAlarm.setWatchingPower(true);
             assertEquals(FAST_REQUESTS, secondCycle(true, 1000L));

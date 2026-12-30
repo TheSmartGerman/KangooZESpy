@@ -47,6 +47,8 @@ Tablets show Driving, General and Battery at the same time, side by side or, in 
 | Two marks | highest power (blue) and highest regeneration (green, in night mode yellow) since the key was switched on. Calculated. |
 | Large number | speed |
 | ECO, KICK | eco mode is selected, the accelerator pedal is pressed beyond its resistance (kickdown) |
+| Wrench at the left edge of the moon | the service that you have entered in the settings is overdue: with a clock by its date, with a road by its distance, with both by both |
+| Turtle at the right edge of the moon | the car shows its lamp for a low battery: black (white in night mode) while the lamp is on, orange-red while it flashes. The car may then reduce the power, but the app does not know whether it does. In the high speed mode it is only shown if the announcements of the battery power are on, and never as flashing. |
 | Top left | outside temperature |
 | Top right | battery temperature, orange from 28 °C, red from 35 °C |
 | Bar | state of charge as the battery controller reports it. It differs from the dashboard of the car, see [Battery](#battery). |

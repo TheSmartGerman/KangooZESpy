@@ -35,6 +35,7 @@ All classes are in `app/src/main/java/pt/alexmol/fluencezespy`. The package keep
 | `DriveStatistics` | values that the app works out over a drive |
 | `BTELMAsyncTask` | sets up the ELM327 and polls the car on its own thread |
 | `EcuScan` | "Scan ECUs" in the settings, only in debug builds |
+| `LampWatch`, `DialSymbols` | whether the lamp for a low battery is on or flashes, and the turtle and the service symbol in the dial |
 | `UdsResponse` | checks and decodes an answer |
 | `ElmService` | owns the connection, also in the background |
 | `ElmTransport` | one connection: Bluetooth, Bluetooth LE, WLAN, simulation or replay |

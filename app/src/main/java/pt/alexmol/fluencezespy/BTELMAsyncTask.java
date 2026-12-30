@@ -935,6 +935,8 @@ class BTELMAsyncTask implements MyBus.Listener {
     // Polling, see KangooSignals
     //****************************************************************************************
 
+    private LampWatch lamp = null;
+
     //for the cycles
     long clockMillis() {
         return Calendar.getInstance().getTimeInMillis();
@@ -1094,7 +1096,21 @@ class BTELMAsyncTask implements MyBus.Listener {
         }
     }
 
+    //without an answer the lamp of the last connection must not stay on the screen
+    private void forgetOldLamp() {
+        long now = System.nanoTime() / 1000000L;
+        if (lamp != null && !lamp.isOutdated(now)) return;
+        lamp = new LampWatch(now);
+        publisher.publish(KangooSignals.Index.LOW_BATTERY_LAMP + KangooSignals.EVENT_OFFSET, KangooValues.UNKNOWN);
+    }
+
+    private boolean isLampWatched(Set<KangooSignals.Cycle> due) {
+        return !hsm && !isCellsFirst() && due.contains(KangooSignals.Cycle.SECOND)
+                && lamp.isWatched(System.nanoTime() / 1000000L);
+    }
+
     private void sendRequests(Set<KangooSignals.Cycle> due) {
+        forgetOldLamp();
         //not counted in the high speed mode, which leaves them out
         if (due.contains(KangooSignals.Cycle.MINUTE) && !hsm && minutes++ % 10 == 0) {
             due.add(KangooSignals.Cycle.TEN_MINUTES);
@@ -1107,10 +1123,13 @@ class BTELMAsyncTask implements MyBus.Listener {
         if (due.contains(KangooSignals.Cycle.MINUTE)) silentEcus.clear();
         for (KangooSignals.Request request : KangooSignals.REQUESTS) {
             if (isCancelled() || !isReady()) return;
-            boolean watched = hsm && CellAlarm.isWatched(request, due);
+            boolean watched = hsm && CellAlarm.isWatched(request, due)
+                    || request == KangooSignals.LOW_BATTERY_LAMP && isLampWatched(due);
             //asked for each request, so that a long pass does not hold up the page
             if (isCellsFirst()) {
-                if (!KangooSignals.CELLS_FIRST.contains(request)) {
+                //an announcement must not depend on the page
+                boolean announced = request == KangooSignals.LOW_BATTERY_LAMP && CellAlarm.isPowerWanted();
+                if (!KangooSignals.CELLS_FIRST.contains(request) && !announced) {
                     //sent when the page is closed, the others are due again within seconds
                     if (due.contains(request.cycle) && (request.cycle == KangooSignals.Cycle.MINUTE
                             || request.cycle == KangooSignals.Cycle.TEN_MINUTES)) postponed.add(request);
@@ -1146,14 +1165,6 @@ class BTELMAsyncTask implements MyBus.Listener {
             }
         }
 
-        //also while the page Cells is open, a warning must not depend on the page
-        boolean lampsAreDue = CellAlarm.isPowerWanted() && due.contains(KangooSignals.LAMPS.cycle);
-        if (lampsAreDue && !silentEcus.contains(KangooSignals.LAMPS.ecu)) {
-            if (isCancelled() || !isReady()) return;
-            refreshSpeed();
-            sendUnlessSilent(KangooSignals.LAMPS);
-        }
-
         //without a log nobody would see the answers
         if (trafficLog == null || hsm) return;
         boolean onceIsDue = true;
@@ -1166,10 +1177,6 @@ class BTELMAsyncTask implements MyBus.Listener {
                 onceIsDue = false;
             }
             else if (!due.contains(request.cycle)) continue;
-            //the log already has this answer
-            if (lampsAreDue && request.ecu == KangooSignals.LAMPS.ecu && request.data.equals(KangooSignals.LAMPS.data)) {
-                continue;
-            }
             if (silentEcus.contains(request.ecu)) continue;
             refreshSpeed();
             sendUnlessSilent(request);
@@ -1209,6 +1216,10 @@ class BTELMAsyncTask implements MyBus.Listener {
 
     //returns whether the ECU answered, also if it refused the request
     private boolean send(KangooSignals.Request request) {
+        if (request == KangooSignals.LOW_BATTERY_LAMP) {
+            return send(request, (event, value) ->
+                    publisher.publish(event, lamp.update(value == 1, System.nanoTime() / 1000000L)));
+        }
         return send(request, publisher);
     }
 

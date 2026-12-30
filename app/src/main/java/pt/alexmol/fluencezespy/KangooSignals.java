@@ -93,7 +93,7 @@ final class KangooSignals {
         static final int ODOMETER = 19;                         //km, of the instrument cluster (D1), not of the battery
         static final int SERVICE_DISTANCE = 135;                //km until the next service, of the instrument cluster (D16)
         static final int SERVICE_MONTHS = 136;                  //months until the next service
-        static final int LOW_BATTERY_LAMP = 137;                //1 = on, of the instrument cluster (D16)
+        static final int LOW_BATTERY_LAMP = 137;                //of the instrument cluster (D16), see LampWatch for the values
         static final int EVC_ODOMETER = 196;                    //km, counter of the EVC, only for the journal (D1)
 
         //inverter and DC/DC converter
@@ -352,8 +352,9 @@ final class KangooSignals {
     static final Request POWER_TRAIN_CURRENT = new Request(Ecu.PEB, "22301D", 5, Cycle.ALWAYS,
             signed(Index.POWER_TRAIN_CURRENT, 4, 16));
 
-    //only if the user wants to hear the battery power, see CellAlarm.isPowerWanted()
-    static final Request LAMPS = new Request(Ecu.TDB, "2110", 19, Cycle.TEN_SECONDS, bits(Index.LOW_BATTERY_LAMP, 4, 2, 1));
+    //Lamp for a low traction battery. Read every second while it is lit, see LampWatch. CellAlarm needs it as well
+    static final Request LOW_BATTERY_LAMP = new Request(Ecu.TDB, "2110", 19, Cycle.TEN_SECONDS,
+            bits(Index.LOW_BATTERY_LAMP, 4, 2, 1));
 
     //Accelerator and speed are only valid together with the key.
     private static final Request KEY_STATE = new Request(Ecu.EVC, "22200E", 4, Cycle.SECOND, bits(Index.KEY_STATE, 4, 7, 1));
@@ -411,8 +412,7 @@ final class KangooSignals {
             new Request(Ecu.BCM, "22FD02", 4, Cycle.TEN_SECONDS),       //doors
             new Request(Ecu.TDB, "211C", 4, Cycle.MINUTE),              //km since the maintenance message
             new Request(Ecu.TDB, "2113", 17, Cycle.MINUTE),             //reasons for the SERVICE and STOP lamps
-            new Request(Ecu.TDB, "2111", 52, Cycle.MINUTE),             //configuration, with the maintenance interval
-            new Request(Ecu.TDB, "2110", 19, Cycle.TEN_SECONDS)));      //inputs, such as lights and driver door
+            new Request(Ecu.TDB, "2111", 52, Cycle.MINUTE)));           //configuration, with the maintenance interval
 
     private static List<Request> journalRequests() {
         List<Request> list = new ArrayList<Request>();
@@ -452,6 +452,7 @@ final class KangooSignals {
         list.add(new Request(Ecu.TDB, "2118", 5, Cycle.TEN_SECONDS, unsigned(Index.ODOMETER, 3, 24)));
         //directly after the odometer, as the app needs the difference of the two
         list.add(new Request(Ecu.EVC, "222006", 6, Cycle.MINUTE, unsigned(Index.EVC_ODOMETER, 4, 24)));
+        list.add(LOW_BATTERY_LAMP);
 
         list.add(new Request(Ecu.LBC, "2104", 16, Cycle.MINUTE,
                 signed(Index.BATTERY_TEMPERATURE_1, 5, 8),

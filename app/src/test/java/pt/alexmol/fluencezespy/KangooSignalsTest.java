@@ -97,6 +97,7 @@ public class KangooSignalsTest {
 
         //TDB
         sample("2118", "05611800B26EAAAA", 119, 45678);
+        sample("2110", "1013611000200000" + "2100000000000000" + "2200000000000000", 237, 1);
         sample("2119", "0461192EE0AAAAAA", 235, 12000);
         sample("211A", "03611A07AAAAAAAA", 236, 7);
 
@@ -226,7 +227,7 @@ public class KangooSignalsTest {
                 "EVC 2233DC 6 1 TEN_SECONDS", "EVC 2233DD 6 1 TEN_SECONDS",
                 "EVC 2233DE 7 1 TEN_SECONDS", "EVC 223347 4 1 TEN_SECONDS",
                 "PEB 223013 5 1 TEN_SECONDS", "EVC 22336C 5 1 TEN_SECONDS", "TDB 2118 5 1 TEN_SECONDS",
-                "EVC 222006 6 1 MINUTE",
+                "EVC 222006 6 1 MINUTE", "TDB 2110 19 3 TEN_SECONDS",
                 "LBC 2104 16 3 MINUTE", "LBC 2161 24 4 MINUTE", "LBC 2166 10 2 MINUTE",
                 "LBC 2141 126 19 MINUTE", "LBC 2142 74 11 MINUTE", "LBC 2107 26 4 MINUTE",
                 "LBC 2180 26 4 MINUTE", "EVC 2181 21 4 MINUTE", "EVC 223307 4 1 MINUTE",
@@ -242,12 +243,20 @@ public class KangooSignalsTest {
 
     @Test
     public void lampForALowBatteryIsOneBit() {
-        assertEquals("2110", KangooSignals.LAMPS.data);
-        assertEquals(1, KangooSignals.LAMPS.signals.size());
-        KangooSignals.Signal lamp = KangooSignals.LAMPS.signals.get(0);
+        assertEquals("2110", KangooSignals.LOW_BATTERY_LAMP.data);
+        assertEquals(1, KangooSignals.LOW_BATTERY_LAMP.signals.size());
+        KangooSignals.Signal lamp = KangooSignals.LOW_BATTERY_LAMP.signals.get(0);
         assertEquals(KangooSignals.EVENT_OFFSET + KangooSignals.Index.LOW_BATTERY_LAMP, lamp.event);
         assertEquals("4 2 1", lamp.firstByte + " " + lamp.bitOffset + " " + lamp.bitCount);
-        assertFalse(KangooSignals.REQUESTS.contains(KangooSignals.LAMPS));
+        //the turtle and the announcements share it
+        assertTrue(KangooSignals.REQUESTS.contains(KangooSignals.LOW_BATTERY_LAMP));
+        int requests = 0;
+        for (List<KangooSignals.Request> list : Arrays.asList(KangooSignals.REQUESTS, KangooSignals.LOGGED_ONLY)) {
+            for (KangooSignals.Request request : list) {
+                if (request.ecu == KangooSignals.Ecu.TDB && request.data.equals("2110")) requests++;
+            }
+        }
+        assertEquals(1, requests);
     }
 
     //their answers are only logged

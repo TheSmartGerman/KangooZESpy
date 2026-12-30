@@ -393,6 +393,30 @@
                 android:textStyle="bold"
                 android:visibility="invisible" />
 
+            <ImageView
+                android:id="@+id/service_2"
+                android:layout_width="90px"
+                android:layout_height="90px"
+                android:layout_gravity="top|center_horizontal"
+                android:background="@drawable/dial_symbol_ring"
+                android:backgroundTint="#ffffff"
+                android:contentDescription="@string/dial_service_time"
+                android:padding="4px"
+                android:src="@drawable/dial_service_time"
+                android:visibility="invisible" />
+
+            <ImageView
+                android:id="@+id/turtle_2"
+                android:layout_width="90px"
+                android:layout_height="90px"
+                android:layout_gravity="top|center_horizontal"
+                android:background="@drawable/dial_symbol_ring"
+                android:backgroundTint="#ffffff"
+                android:contentDescription="@string/dial_turtle"
+                android:padding="4px"
+                android:src="@drawable/dial_turtle"
+                android:visibility="invisible" />
+
             <pt.alexmol.fluencezespy.PedalBar
                 android:id="@+id/pedals_2"
                 android:layout_width="181px"

@@ -348,14 +348,19 @@ class SimulatedElmTransport implements ElmTransport {
         return !charging() && power() < -20.0;
     }
 
-    //for the announcements of the power, although the battery is not empty
+    //for the turtle in the dial: on for 50 s, then flashing with 1 s each
     private boolean lowBatteryLamp() {
+        return lowBattery() && (cycleSeconds() < 70.0 || (int) cycleSeconds() % 2 == 0);
+    }
+
+    //for the lamp and the announcements of the power, although the battery is not empty
+    private boolean lowBattery() {
         return cycleSeconds() >= 20.0 && cycleSeconds() < 100.0;
     }
 
     //kW, goes down to 15 and up again while the lamp is on
     private double possiblePower() {
-        return lowBatteryLamp() ? 15.0 + Math.abs(cycleSeconds() - 60.0) * 1.25 : 65.0;
+        return lowBattery() ? 15.0 + Math.abs(cycleSeconds() - 60.0) * 1.25 : 65.0;
     }
 
     private double packVoltage() {

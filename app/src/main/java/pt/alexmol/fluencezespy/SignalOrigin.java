@@ -87,6 +87,7 @@ final class SignalOrigin {
         name(Index.EVC_ODOMETER, "EVC_KM");
         name(Index.SERVICE_DISTANCE, "SERV_KM");
         name(Index.SERVICE_MONTHS, "SERV_MON");
+        name(Index.LOW_BATTERY_LAMP, "LOW_BAT");
         name(Index.ENERGY_CONSUMED, "CAR_WH");
         name(Index.TRIP_ENERGY, "TRIP_WH");
         name(Index.TRIP_DISTANCE, "TRIP_KM");
@@ -248,6 +249,9 @@ final class SignalOrigin {
         view(R.id.peak_regen_2, calculated("PEAK_REGEN", Index.POWER_TRAIN_CURRENT, Index.DC_HIGH_VOLTAGE, Index.KEY_STATE));
         view(R.id.eco_2, Index.ECO_MODE);
         view(R.id.kickdown_2, Index.KICK_DOWN);
+        view(R.id.turtle_2, Index.LOW_BATTERY_LAMP);
+        //the limits are from the user
+        view(R.id.service_2, calculated("SERVICE", Index.ODOMETER));
         view(R.id.pedals_2, calculated("PEDALS", Index.BRAKE_PEDAL, Index.ACCELERATOR, Index.VEHICLE_SPEED,
                 Index.POWER_TRAIN_CURRENT, Index.DC_HIGH_VOLTAGE));
         view(R.id.soc_2, Index.SOC);
