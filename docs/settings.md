@@ -83,7 +83,8 @@ The app can warn of a weak cell of the high voltage battery while driving. Every
 
 - **The limits are a choice of the app, not of Renault.** They come from one car with a 22 kWh battery:
   - On normal drives in December the lowest cell stayed above 3.3 V and the difference below 110 mV, also at full throttle with a cold battery. There would have been no warning.
-  - On a drive down to 0 % on the dashboard the difference was already about 300 mV at 3 %. Close to 0 % the lowest cell fell to 3.0 V. Both warnings would have come. Between 27 % and 3 % nothing was measured.
+  - On a drive down to 0 % on the dashboard the difference was already about 300 mV at 3 %. Close to 0 % the lowest cell fell to 3.0 V. Both warnings would have come.
+  - On another drive the lowest cell was at 3.49 V and the difference at 65 mV with 20 % on the dashboard, and at 3.03 to 3.20 V and up to 208 mV with 10 to 15 %.
 - The warning comes after three measurements in a row, usually within a few seconds, and only while the car moves. It ends when the voltage is 0.05 V above the limit again, or the difference 20 mV below it.
 - The sliders of the debug version go up to 4.00 V and down to 20 mV. Such limits are passed in normal driving, they are only for testing the warning. The release version uses its own nearest limit instead.
 - [Where the warning is shown](pages.md#warning-of-the-cells)

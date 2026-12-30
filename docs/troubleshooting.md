@@ -75,7 +75,7 @@ With WLAN also:
 
 - **`-` or "Wait":** there is no value yet. Some values are read only once a minute, others only exist while the key is on or while the car is charging.
 - **Old values right after the start:** until the car answers, the app shows the values of the last connection.
-- **Values do not change:** the [high speed mode](usage.md#high-speed-mode) is on. It only reads a few values, the others keep their last state.
+- **Values do not change:** the [high speed mode](usage.md#high-speed-mode) is on. It only reads a few values, the others keep their last state. The same happens while the page [Cells](pages.md#cells) is open.
 - **State of charge differs from the dashboard:** the app shows the value of the battery controller. "Dashboard SoC" on the page Battery is the one of the dashboard.
 - **Distance on the page Battery differs from the odometer:** it is the battery's own counter, for example after a battery swap.
 - **Speed and needle are slow:** use the high speed mode, or an adapter with version 2.0 or newer.

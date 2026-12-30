@@ -4,7 +4,7 @@ What the values, symbols and colours mean. [signals-kangoo.md](signals-kangoo.md
 
 - `-` or "Wait" means that there is no value (yet).
 - Most values that cannot be right are left out instead of shown.
-- The pictures show the simulation of the debug version, not a real car. The service and inspection dates in them are examples.
+- The pictures show the simulation of the debug version, not a real car. The service and inspection dates in them are examples. In the simulation the symbol of the connection is blue in place of green.
 - "Calculated" means that the app works the value out itself. All others come from the car.
 
 ## Symbols at the top
@@ -55,6 +55,8 @@ Tablets show Driving, General and Battery at the same time, side by side or, in 
 | Next to the bar | range from the car, unknown below 10 km. A tap changes to the available energy in kWh, shown in blue. |
 | Bar with BRAKE, COAST and ACCEL | BRAKE is red while the brake pedal is pressed. The car does not tell how far. COAST is blue while the car rolls with nearly no motor power, neither driving nor regenerating. This is usually with a light touch of the accelerator, as the car regenerates without a pedal. ACCEL is the position of the accelerator pedal, 100 % = pressed to the end. |
 | Below the bars | cruise control or speed limiter with the set speed: green while active, grey in standby, red after a failure |
+
+<img src="images/dial-symbols.png" alt="Dial with the wrench for a service that is due by date and the turtle for the low battery lamp" width="300">
 
 **Other values**
 
@@ -187,6 +189,6 @@ Every bar is the voltage of one of the 96 cells. The scale adapts to the highest
 
 The blue line shows what the voltages depend on: power, current and voltage of the battery, the highest power that the battery allows (Max Out, Max In), the speed and the accelerator. Power and current are negative while the car regenerates or charges.
 
-The line "Low cells" names the numbers of the red ones. Under load the voltages differ more, so compare them while the car is parked. While this page is open, the app reads the bars about every second or two (estimated, not yet measured at a car), otherwise only once a minute.
+The line "Low cells" names the numbers of the red ones. Under load the voltages differ more, so compare them while the car is parked. The app also reads cells 1 to 62 and 63 to 96 one after the other. If the power changes in between, a whole block can turn red for a moment. While this page is open, the app reads the bars about every second or two (about every 1.6 seconds on one short drive), otherwise only once a minute.
 
 To have time for that, the app reads only what this page needs while it is open: the cells, the battery, the state of charge, the key, the speed and the accelerator. All other values keep their last state, for example the temperatures, the range, the consumption, eco mode, the odometer and the journal, and the highest powers of the drive can be missed. They are read again after you leave the page. In "Diagnostic data" these values are missing for that time as well, except what limits the power. The [warnings and the announcement of the battery power](settings.md#cell-warnings) go on. For a recording that shows the course of every cell, open this page before you start to drive.

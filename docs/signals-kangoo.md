@@ -365,17 +365,20 @@ The car counts as charging while the time to full charge is between 1 and 900 mi
   (`2101`) from 87.5 to 4.1 kW, and allowed 60 kW again after some regeneration. But shortly after the dashboard SOC had reached 0 %
   the battery never gave more than 15 kW, also with the accelerator at 90 to 100 %. So something else limited the
   power, and it is not known what. These requests of the EVC are only read while the traffic is logged, the first three every
-  5 s and the last one every 10 s, and are not shown. **None of them was checked at a car.**
+  5 s and the last one every 10 s, and are not shown. The car answered
+  all of them on a short drive of 2026-12-30. **What they mean with an almost empty battery is not checked.**
 
   | Request | Min | Signal | Byte | Bits | Scaling | Unit |
   |---|---|---|---|---|---|---|
   | 22320A | 4 | Available discharge power | 4 | 8 | *0.5 | kW |
   | 222246 | 5 | Highest effective torque available of the motor | 4 | 16 | *0.03125 - 1024 | Nm |
-  | 223448 | 5 | The same after the limit of the eco mode | 4 | 16 | *0.03125, see below | Nm |
+  | 223448 | 5 | The same after the limit of the eco mode | 4 | 16 | *0.03125 - 1024, see below | Nm |
   | 22205B | 4 | Limp home (1 = active) | 4 | bit 7 | 1 | - |
 
-  The source gives no offset for `223448`. Without eco mode it should be equal to `222246`, which will show whether the offset is
-  missing there. The internal name of `22205B` speaks of the accelerator pedal, so it may only stand for a
+  The source gives no offset for `223448`. On the short drive with eco mode it was 120 Nm at most with the offset of `222246`, and
+  1144 Nm without it, which the motor cannot give. So the offset is taken as missing in the source. `222246` was 223 Nm at most, and
+  both fell with the speed. A drive without eco mode, where both should be equal, is not recorded yet. `22320A` was 87.5 kW all the
+  time, as the output possible power in `2101`, and `22205B` was 0. The internal name of `22205B` speaks of the accelerator pedal, so it may only stand for a
   failure of the pedal, not for an empty battery.
 
 ## Not used on the Kangoo
@@ -392,7 +395,9 @@ no active cooling, so this app does not query them.
 Not every car has the same equipment: some only have an electric heater (PTC), some an air
 conditioning, some a heater that burns fuel. The app shows only `223347` and the water temperature. These requests of
 the EVC are only read while the traffic is logged, and are not shown: the first two every 10 s, the next two once per
-minute, and the equipment once per connection. **None of them was checked at a car.**
+minute, and the equipment once per connection. The car answered
+all of them on a short drive of 2026-12-30. The PTC request rose and fell with the power in `223347`: 100 % at about 5 kW, 0 % at 0 W.
+The compressor was off and the fuel heater is not there. **The meaning of the others is not checked at a car.**
 
 | Request | Min | Signal | Byte | Bits | Scaling | Unit |
 |---|---|---|---|---|---|---|

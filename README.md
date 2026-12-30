@@ -1,6 +1,6 @@
 # Kangoo ZE Spy
 
-Android app that shows data of a Renault Kangoo ZE via an ELM327 adapter with Bluetooth, Bluetooth LE or WLAN: battery values, the voltages of all 96 cells, values for charging and driving, and a journal of the last charges.
+Android app that shows data of a Renault Kangoo ZE via an ELM327 adapter with Bluetooth, Bluetooth LE or WLAN: battery values, the voltages of all 96 cells, values for charging and driving, a journal of the last charges, and warnings of weak cells.
 
 It is a fork of [FluenceZESpy](https://github.com/avataranedotas/FluenceZESpy) by [@avataranedotas](https://github.com/avataranedotas), who wrote the original app for the Renault Fluence ZE. Many thanks for publishing the source code.
 
