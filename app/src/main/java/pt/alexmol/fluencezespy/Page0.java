@@ -187,11 +187,11 @@ public class Page0 extends PageFragment {
     //the scrolled text
     private void showList(KangooValues car) {
 
-        setText(R.id.battemp1_0, KangooValues.text(car.batterySensor(Index.BATTERY_TEMPERATURE_1), 0, ""));
-        setText(R.id.battemp2_0, KangooValues.text(car.batterySensor(Index.BATTERY_TEMPERATURE_2), 0, ""));
-        setText(R.id.battemp3_0, KangooValues.text(car.batterySensor(Index.BATTERY_TEMPERATURE_3), 0, ""));
-        setText(R.id.battemp4_0, KangooValues.text(car.batterySensor(Index.BATTERY_TEMPERATURE_4), 0, ""));
-        setText(R.id.battemplow_0, KangooValues.text(car.batterySensor(Index.MIN_BATTERY_TEMPERATURE), 0, ""));
+        setText(R.id.battemp_0, "T1: " + KangooValues.text(car.batterySensor(Index.BATTERY_TEMPERATURE_1), 0, "")
+                + ", T2: " + KangooValues.text(car.batterySensor(Index.BATTERY_TEMPERATURE_2), 0, "")
+                + ", T3: " + KangooValues.text(car.batterySensor(Index.BATTERY_TEMPERATURE_3), 0, "")
+                + ", T4: " + KangooValues.text(car.batterySensor(Index.BATTERY_TEMPERATURE_4), 0, "")
+                + ", Min: " + KangooValues.text(car.batterySensor(Index.MIN_BATTERY_TEMPERATURE), 0, ""));
         setText(R.id.maxinputpower_0, "Max Input Power: " + KangooValues.text(car.inputPossiblePower(), 1, "kW"));
         setText(R.id.maxoutputpower_0, "Max Output Power: " + KangooValues.text(car.outputPossiblePower(), 1, "kW"));
 

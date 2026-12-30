@@ -308,11 +308,8 @@ final class SignalOrigin {
         view(R.id.batcurrent_0, Index.BATTERY_CURRENT);
         view(R.id.kwbat_0, batteryPower);
         view(R.id.battempmin_0, Index.OVER_CURRENT_HEAT);
-        view(R.id.battemp1_0, Index.BATTERY_TEMPERATURE_1);
-        view(R.id.battemp2_0, Index.BATTERY_TEMPERATURE_2);
-        view(R.id.battemp3_0, Index.BATTERY_TEMPERATURE_3);
-        view(R.id.battemp4_0, Index.BATTERY_TEMPERATURE_4);
-        view(R.id.battemplow_0, Index.MIN_BATTERY_TEMPERATURE);
+        view(R.id.battemp_0, Index.BATTERY_TEMPERATURE_1, Index.BATTERY_TEMPERATURE_2, Index.BATTERY_TEMPERATURE_3,
+                Index.BATTERY_TEMPERATURE_4, Index.MIN_BATTERY_TEMPERATURE);
         view(R.id.maxinputpower_0, Index.INPUT_POSSIBLE_POWER);
         view(R.id.maxoutputpower_0, Index.OUTPUT_POSSIBLE_POWER);
         view(R.id.batlife_0, of(Index.LIFETIME_ENERGY));

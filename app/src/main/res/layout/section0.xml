@@ -67,84 +67,21 @@
                     android:measureWithLargestChild="false">
 
 
-                    <GridLayout
-                        android:id="@+id/temperature_grid_0"
+                    <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:columnCount="5">
+                        android:text="Temperatures [°C]"
+                        android:textColor="#000000"
+                        android:textSize="@dimen/fonte_tabela"
+                        android:textStyle="bold" />
 
-                        <TextView
-                            android:layout_columnSpan="5"
-                            android:text="Temperatures [°C]"
-                            android:textColor="#000000"
-                            android:textStyle="bold"
-                            android:textSize="@dimen/fonte_tabela" />
-
-                        <TextView
-                            android:paddingRight="16dp"
-                            android:text="T1"
-                            android:textColor="#000000"
-                            android:textSize="@dimen/fonte_tabela" />
-
-                        <TextView
-                            android:paddingRight="16dp"
-                            android:text="T2"
-                            android:textColor="#000000"
-                            android:textSize="@dimen/fonte_tabela" />
-
-                        <TextView
-                            android:paddingRight="16dp"
-                            android:text="T3"
-                            android:textColor="#000000"
-                            android:textSize="@dimen/fonte_tabela" />
-
-                        <TextView
-                            android:paddingRight="16dp"
-                            android:text="T4"
-                            android:textColor="#000000"
-                            android:textSize="@dimen/fonte_tabela" />
-
-                        <TextView
-                            android:paddingRight="16dp"
-                            android:text="Min."
-                            android:textColor="#000000"
-                            android:textSize="@dimen/fonte_tabela" />
-
-                        <TextView
-                            android:id="@+id/battemp1_0"
-                            android:paddingRight="16dp"
-                            android:text="-"
-                            android:textColor="#000000"
-                            android:textSize="@dimen/fonte_tabela" />
-
-                        <TextView
-                            android:id="@+id/battemp2_0"
-                            android:paddingRight="16dp"
-                            android:text="-"
-                            android:textColor="#000000"
-                            android:textSize="@dimen/fonte_tabela" />
-
-                        <TextView
-                            android:id="@+id/battemp3_0"
-                            android:paddingRight="16dp"
-                            android:text="-"
-                            android:textColor="#000000"
-                            android:textSize="@dimen/fonte_tabela" />
-
-                        <TextView
-                            android:id="@+id/battemp4_0"
-                            android:paddingRight="16dp"
-                            android:text="-"
-                            android:textColor="#000000"
-                            android:textSize="@dimen/fonte_tabela" />
-
-                        <TextView
-                            android:id="@+id/battemplow_0"
-                            android:paddingRight="16dp"
-                            android:text="-"
-                            android:textColor="#000000"
-                            android:textSize="@dimen/fonte_tabela" />
-                    </GridLayout>
+                    <TextView
+                        android:id="@+id/battemp_0"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="-"
+                        android:textColor="#000000"
+                        android:textSize="@dimen/fonte_tabela" />
 
 
                     <TextView
@@ -154,7 +91,7 @@
                         android:text="Max Input Power: Wait"
                         android:id="@+id/maxinputpower_0"
                         android:textColor="#000000"
-                        android:layout_below="@+id/temperature_grid_0"
+                        android:layout_below="@+id/battemp_0"
                         android:layout_alignParentLeft="true"
                         android:layout_alignParentStart="true"
                         android:textSize="@dimen/fonte_normal" />
