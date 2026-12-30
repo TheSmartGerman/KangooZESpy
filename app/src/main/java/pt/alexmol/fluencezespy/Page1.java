@@ -8,6 +8,7 @@ import android.content.res.ColorStateList;
 import android.graphics.Paint;
 import android.graphics.Typeface;
 import android.os.Bundle;
+import android.util.TypedValue;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -50,6 +51,12 @@ public class Page1 extends PageFragment {
 
         v.findViewById(R.id.cararea_1).addOnLayoutChangeListener(
                 (area, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> fitCar((ViewGroup) area));
+
+        View column = (View) v.findViewById(R.id.motoramp_1).getParent();
+        column.addOnLayoutChangeListener((changed, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
+            //a new size has no effect during the layout
+            if (right - left != oldRight - oldLeft) column.post(() -> fitValues(v, column.getWidth()));
+        });
 
         return v;
     }
@@ -130,6 +137,17 @@ public class Page1 extends PageFragment {
         } else {
             odometer.setImageResource(MainActivity.noite ? R.drawable.odometer_km_night : R.drawable.odometer_km);
         }
+    }
+
+    //Large fonts can need more width than each of the values above the car has. All of them get the same size, so that
+    //it does not change with the value. The texts are wider than any real value.
+    private static void fitValues(View page, int width) {
+        TextView motor = page.findViewById(R.id.motoramp_1);
+        float needed = Math.max(motor.getPaint().measureText("-88,8kW"), motor.getPaint().measureText("100,00%"));
+        if (width <= 0 || needed <= width) return;
+        float size = (float) Math.floor(motor.getTextSize() * width / needed);
+        int[] values = {R.id.battery12v_1, R.id.hvcons, R.id.motoramp_1, R.id.heater_1, R.id.soc_1};
+        for (int id : values) ((TextView) page.findViewById(id)).setTextSize(TypedValue.COMPLEX_UNIT_PX, size);
     }
 
     //step of the poll task, only visible in debug mode
