@@ -87,6 +87,7 @@ public class BatteryVoltages extends AppCompatActivity implements MyBus.Listener
 
         //indica à task que não está em pausa
         BTELMAsyncTask.setPausaMain(false);
+        BTELMAsyncTask.setCellsFirst(true);
 
         ElmSimulation.showLabel(this);
         if (cellWarningBar != null) cellWarningBar.onResume();
@@ -121,6 +122,7 @@ public class BatteryVoltages extends AppCompatActivity implements MyBus.Listener
         if (originTip != null) originTip.hide();
 
         //indica à asynctask que vai entrar em pausa
+        BTELMAsyncTask.setCellsFirst(false);
         BTELMAsyncTask.setPausaMain(true);
 
     }
