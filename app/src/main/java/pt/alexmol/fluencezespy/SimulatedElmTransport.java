@@ -618,6 +618,16 @@ class SimulatedElmTransport implements ElmTransport {
                 return value(request, 1, 0);
             case "223347":      //heater power, 25 W
                 return value(request, 1, 48);
+            case "223348":      //PTC request, %
+                return value(request, 1, 25);
+            case "223434":      //PTC that heats water, no compressor, no fuel heater
+                return value(request, 1, 1);
+            case "2233A5":
+            case "2233A9":
+            case "2233A7":      //so no power, no valid state and no request for the relay
+            case "22343B":
+            case "2233CC":
+                return value(request, 1, 0);
             case "22336C":      //battery swaps, 1 with the first battery
                 return value(request, 2, 1);
             case "22343D":      //the last ten of them: none

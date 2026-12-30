@@ -374,6 +374,14 @@ final class KangooSignals {
             new Request(Ecu.EVC, "223451", 5, Cycle.MINUTE),            //range, 654
             new Request(Ecu.EVC, "223459", 5, Cycle.MINUTE),            //mean consumption, 654
             new Request(Ecu.EVC, "223028", 4, Cycle.MINUTE),            //load of the DC/DC converter, 1FD
+            //heating and cooling, see D22
+            new Request(Ecu.EVC, "2233A7", 4, Cycle.TEN_SECONDS),       //power of the compressor, like 223347
+            new Request(Ecu.EVC, "223348", 4, Cycle.TEN_SECONDS),       //PTC request
+            new Request(Ecu.EVC, "22343B", 4, Cycle.MINUTE),            //state of the compressor
+            new Request(Ecu.EVC, "2233CC", 4, Cycle.MINUTE),            //relay of the fuel heater
+            new Request(Ecu.EVC, "223434", 4, Cycle.ONCE),              //which PTC the car has
+            new Request(Ecu.EVC, "2233A5", 4, Cycle.ONCE),              //which compressor
+            new Request(Ecu.EVC, "2233A9", 4, Cycle.ONCE),              //which fuel heater
             //the last ten charges, what the journal does not need
             new Request(Ecu.EVC, "2233D3", 13, Cycle.ONCE),
             new Request(Ecu.EVC, "223415", 23, Cycle.ONCE),

@@ -249,6 +249,25 @@ public class KangooSignalsTest {
         }
     }
 
+    //heating and cooling (D22), all of them without a view
+    @Test
+    public void onlyLogsTheRequestsForHeatingAndCooling() {
+        List<String> expected = Arrays.asList("2233A7 TEN_SECONDS", "223348 TEN_SECONDS", "22343B MINUTE",
+                "2233CC MINUTE", "223434 ONCE", "2233A5 ONCE", "2233A9 ONCE");
+        List<String> logged = new ArrayList<String>();
+        for (KangooSignals.Request request : KangooSignals.LOGGED_ONLY) {
+            String text = request.data + " " + request.cycle;
+            if (!expected.contains(text)) continue;
+            logged.add(text);
+            assertEquals(request.data, KangooSignals.Ecu.EVC, request.ecu);
+            assertEquals(request.data, 4, request.minLength);
+        }
+        assertEquals(expected, logged);
+        for (KangooSignals.Request request : KangooSignals.REQUESTS) {
+            for (String text : expected) assertFalse(text, text.startsWith(request.data + " "));
+        }
+    }
+
     //otherwise a valid response could make the decoder throw
     @Test
     public void allSignalsAreWithinTheMinimumLength() {
