@@ -457,10 +457,12 @@ final class KangooValues {
         return isKeyOn() && raw[Index.ECO_MODE] == 1;
     }
 
-    //of the instrument cluster: the traction battery is low. LampWatch.OFF also if it is not known
+    //of the instrument cluster: the traction battery is low. LampWatch.OFF also if it is not known, ON also if it is HELD
     int lowBatteryLamp() {
         int lamp = raw[Index.LOW_BATTERY_LAMP];
-        return isKeyOn() && (lamp == LampWatch.ON || lamp == LampWatch.FLASHING) ? lamp : LampWatch.OFF;
+        if (!isKeyOn()) return LampWatch.OFF;
+        if (lamp == LampWatch.HELD) return LampWatch.ON;
+        return lamp == LampWatch.ON || lamp == LampWatch.FLASHING ? lamp : LampWatch.OFF;
     }
 
     //the accelerator pedal is pressed beyond the resistance at its end
