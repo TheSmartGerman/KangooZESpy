@@ -251,7 +251,7 @@ final class SignalOrigin {
         view(R.id.kickdown_2, Index.KICK_DOWN);
         view(R.id.turtle_2, Index.LOW_BATTERY_LAMP);
         //the limits are from the user
-        view(R.id.service_2, calculated("SERVICE", Index.ODOMETER));
+        view(R.id.service_2, calculated("SERVICE", Index.ODOMETER, Index.SERVICE_DISTANCE, Index.SERVICE_MONTHS));
         view(R.id.pedals_2, calculated("PEDALS", Index.BRAKE_PEDAL, Index.ACCELERATOR, Index.VEHICLE_SPEED,
                 Index.POWER_TRAIN_CURRENT, Index.DC_HIGH_VOLTAGE));
         view(R.id.soc_2, Index.SOC);

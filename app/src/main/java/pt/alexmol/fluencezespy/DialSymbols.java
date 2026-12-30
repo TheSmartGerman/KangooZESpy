@@ -8,8 +8,8 @@ import android.widget.ImageView;
 import java.time.LocalDate;
 
 /**
- * The two round symbols at the edge of the moon in the dial: a wrench if the service is overdue, and a turtle while the
- * lamp for a low battery is on.
+ * The two round symbols at the edge of the moon in the dial: a wrench if the service that the user has
+ * entered is overdue or the car reports it as due, and a turtle while the lamp for a low battery is on.
  */
 final class DialSymbols {
 
@@ -34,7 +34,8 @@ final class DialSymbols {
     }
 
     void show(KangooValues car) {
-        showService(dates.isServiceDateOver(LocalDate.now()), dates.isServiceDistanceOver(car.odometer()));
+        showService(dates.isServiceDateOver(LocalDate.now()) || car.isServiceDueByDate(),
+                dates.isServiceDistanceOver(car.odometer()) || car.isServiceDueByDistance());
         showLamp(car.lowBatteryLamp());
     }
 

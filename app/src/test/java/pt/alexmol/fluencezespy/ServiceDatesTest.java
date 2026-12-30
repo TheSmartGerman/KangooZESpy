@@ -173,11 +173,15 @@ public class ServiceDatesTest {
         }
     }
 
-    private static String car(int km, int months, boolean miles) {
+    private static KangooValues car(int km, int months) {
         int[] raw = new int[200];
         raw[KangooSignals.Index.SERVICE_DISTANCE] = km;
         raw[KangooSignals.Index.SERVICE_MONTHS] = months;
-        return new KangooValues(raw).service(miles);
+        return new KangooValues(raw);
+    }
+
+    private static String car(int km, int months, boolean miles) {
+        return car(km, months).service(miles);
     }
 
     @Test
@@ -187,5 +191,19 @@ public class ServiceDatesTest {
         assertEquals("0 km / 0 months", car(0, 0, false));
         assertEquals("- / 7 months", car(0xFFFF, 7, false));
         assertEquals("-", car(KangooValues.UNKNOWN, 0xFF, false));
+    }
+
+    @Test
+    public void takesZeroOfTheCarAsDue() {
+        assertTrue(car(12000, 0).isServiceDueByDate());
+        assertFalse(car(12000, 0).isServiceDueByDistance());
+        assertTrue(car(0, 7).isServiceDueByDistance());
+        assertFalse(car(1, 1).isServiceDueByDate());
+        assertFalse(car(1, 1).isServiceDueByDistance());
+        //no value, and never read
+        for (KangooValues car : new KangooValues[]{car(0xFFFF, 0xFF), car(KangooValues.UNKNOWN, KangooValues.UNKNOWN)}) {
+            assertFalse(car.isServiceDueByDate());
+            assertFalse(car.isServiceDueByDistance());
+        }
     }
 }
