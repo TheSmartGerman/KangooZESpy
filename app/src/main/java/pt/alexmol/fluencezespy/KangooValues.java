@@ -380,12 +380,28 @@ final class KangooValues {
     //****************************************************************************************
 
     //What the car reports until the next service. The highest number is taken as "no value".
-    //It is not known whether 0 months means "due" or "not known", see D16.
     String service(boolean miles) {
-        double km = within(scaled(Index.SERVICE_DISTANCE, 1.0), 0.0, 0xFFFE);
-        double months = within(scaled(Index.SERVICE_MONTHS, 1.0), 0.0, 0xFE);
+        double km = serviceDistance();
+        double months = serviceMonths();
         if (!isKnown(km) && !isKnown(months)) return NO_VALUE;
         return ServiceDates.distance(km, miles) + " / " + text(months, 0, months == 1.0 ? " month" : " months");
+    }
+
+    private double serviceDistance() {
+        return within(scaled(Index.SERVICE_DISTANCE, 1.0), 0.0, 0xFFFE);
+    }
+
+    private double serviceMonths() {
+        return within(scaled(Index.SERVICE_MONTHS, 1.0), 0.0, 0xFE);
+    }
+
+    //The car reports 0 months already in the last month before the date, see D16. False if the value is not known.
+    boolean isServiceDueByDate() {
+        return serviceMonths() == 0.0;
+    }
+
+    boolean isServiceDueByDistance() {
+        return serviceDistance() == 0.0;
     }
 
     //the raw value, false if it is unknown or not plausible

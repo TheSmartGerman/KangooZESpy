@@ -265,8 +265,9 @@ The car counts as charging while the time to full charge is between 1 and 900 mi
   while the traffic is logged, once per minute. If there is no answer to one of them, it leaves out the cluster until the next minute. At the
   car the cluster answered all of them without a session. Confirmed on a drive: the low beam and the high beam.
   `2119` went down by 1 with each km, so it is the remaining distance. `211A`
-  was always 0 months. It is not known whether that means "due" or "not known", so the app shows the number without a
-  colour. The highest number of both is taken as "no value", which is not checked either.
+  was always 0 months. That fits the service sticker of the car: on 2026-12-30 it named January 2027, so less than a month was
+  left. The app takes 0 months or 0 km as "due" and shows the wrench on the page Driving. Another number of months and 0 km
+  were not seen yet. The highest number of both is taken as "no value", which is not checked either.
   The lamp for a low traction battery fits a drive of 2026-12-30: the bit was 0 down to a dashboard SOC of 13 %, 1 from 12 to
   4 %, and changed all the time from about 3 %, probably because the lamp flashes then. It was never 1 in 15 other logs with
   25 % or more. The driver saw the lamp, but the times were not compared.

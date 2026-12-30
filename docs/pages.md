@@ -47,7 +47,7 @@ Tablets show Driving, General and Battery at the same time, side by side or, in 
 | Two marks | highest power (blue) and highest regeneration (green, in night mode yellow) since the key was switched on. Calculated. |
 | Large number | speed |
 | ECO, KICK | eco mode is selected, the accelerator pedal is pressed beyond its resistance (kickdown) |
-| Wrench at the left edge of the moon | the service that you have entered in the settings is overdue: with a clock by its date, with a road by its distance, with both by both |
+| Wrench at the left edge of the moon | the service that you have entered in the settings is overdue, or the car itself reports 0 months or 0 km until its service: with a clock by the date, with a road by the distance, with both by both. The car reports 0 months already in the last month before the date. |
 | Turtle at the right edge of the moon | the car shows its lamp for a low battery: black (white in night mode) while the lamp is on, orange-red while it flashes. The car may then reduce the power, but the app does not know whether it does. In the high speed mode it is only shown if the announcements of the battery power are on, and never as flashing. There the app reads the lamp only every ten seconds, so the turtle stays for 60 seconds after the lamp was last seen on. |
 | Top left | outside temperature |
 | Top right | battery temperature, orange from 28 °C, red from 35 °C |
@@ -94,7 +94,7 @@ Energy, distance and average consumption all count from the last reset of the tr
 | HV loads | power for everything but the motor. Calculated from the heater and the converter with 10 % losses. |
 | Motor, Heater | their power |
 | At the car | only while charging: hours and minutes until full. The current is what the charging station allows. |
-| Service (car) | distance and months until the next service, as the instrument cluster reports them. The car asks for the service when the first of the two is reached. It has no colour, because it is not confirmed yet whether 0 months means "due" or "not known". |
+| Service (car) | distance and months until the next service, as the instrument cluster reports them. The car asks for the service when the first of the two is reached. 0 months means that less than a month is left. Then the page Driving shows the wrench. |
 | My service date, Inspection | only if you have entered them in the [settings](settings.md#service-and-inspection-dates). Orange with the time left when the reminder starts, red when the date or the odometer is passed. |
 
 The colours are limits of the app, not warnings of the car.
