@@ -33,7 +33,7 @@ The APKs are on the [releases page](https://github.com/TheSmartGerman/KangooZESp
 | "Diagnostic data" at first | off | on |
 | Settings and values in Android backups | yes | no |
 | Can be debugged with adb | no | yes |
-| Size | about 7 MB | about 10 MB |
+| Size | about 7 MB | about 8 MB |
 
 Only one of them can be installed at a time. Install one over the other to change: the settings, the values and the diagnostic files are kept. Do not uninstall the app before, that deletes them. This only works if both have the same signature and the new one is not older.
 

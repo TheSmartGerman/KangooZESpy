@@ -106,7 +106,7 @@ All of them are optional, ✕ deletes an entry. They do not change anything in t
 | My service date | the day of the next service | not set |
 | or at odometer | the odometer of the next service, as the dashboard shows it. If both are set, the one that comes first counts. | not set |
 | Inspection | the month of the next inspection. Only the month of the chosen day counts. The time left counts to the first day of the month, and it is overdue after the last one. | not set |
-| Remind me | when the [reminder](pages.md#general) in the app starts: 2, 4 or 8 weeks, or 500, 1000 or 2000 km before. "Never": no reminder, only the red colour when it is overdue. | 4 weeks or 1000 km |
+| Remind me | when the [reminder](pages.md#general) in the app starts: 2, 4 or 8 weeks, or 500, 1000 or 2000 km before. "Never": no reminder, only the red colour when it is overdue, and for the service the [wrench](pages.md#driving) in the dial. | 4 weeks or 1000 km |
 | Also notify while the app is closed | Shows a notification of Android at the start of this time and once more when the date has come, about 9 o'clock. Android may delay it by some hours. The distance only counts up to the last odometer that the app has read. On Android 13 and newer it needs the permission for notifications. | off |
 
 The dates stay on the device. They are not in the diagnostic files.
