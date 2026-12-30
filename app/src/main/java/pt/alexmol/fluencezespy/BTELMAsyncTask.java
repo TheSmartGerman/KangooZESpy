@@ -942,6 +942,11 @@ class BTELMAsyncTask implements MyBus.Listener {
         return Calendar.getInstance().getTimeInMillis();
     }
 
+    //for the lamp, does not jump with the time of the device
+    long steadyMillis() {
+        return System.nanoTime() / 1000000L;
+    }
+
     //the high speed mode goes first
     private static boolean isCellsFirst() {
         return cellsFirst && !hsm;
@@ -1098,7 +1103,7 @@ class BTELMAsyncTask implements MyBus.Listener {
 
     //without an answer the lamp of the last connection must not stay on the screen
     private void forgetOldLamp() {
-        long now = System.nanoTime() / 1000000L;
+        long now = steadyMillis();
         if (lamp != null && !lamp.isOutdated(now)) return;
         lamp = new LampWatch(now);
         publisher.publish(KangooSignals.Index.LOW_BATTERY_LAMP + KangooSignals.EVENT_OFFSET, KangooValues.UNKNOWN);
@@ -1106,7 +1111,7 @@ class BTELMAsyncTask implements MyBus.Listener {
 
     private boolean isLampWatched(Set<KangooSignals.Cycle> due) {
         return !hsm && !isCellsFirst() && due.contains(KangooSignals.Cycle.SECOND)
-                && lamp.isWatched(System.nanoTime() / 1000000L);
+                && lamp.isWatched(steadyMillis());
     }
 
     private void sendRequests(Set<KangooSignals.Cycle> due) {
@@ -1218,7 +1223,7 @@ class BTELMAsyncTask implements MyBus.Listener {
     private boolean send(KangooSignals.Request request) {
         if (request == KangooSignals.LOW_BATTERY_LAMP) {
             return send(request, (event, value) ->
-                    publisher.publish(event, lamp.update(value == 1, System.nanoTime() / 1000000L)));
+                    publisher.publish(event, lamp.update(value == 1, steadyMillis(), hsm)));
         }
         return send(request, publisher);
     }

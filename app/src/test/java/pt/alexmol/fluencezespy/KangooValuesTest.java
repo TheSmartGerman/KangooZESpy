@@ -41,6 +41,8 @@ public class KangooValuesTest {
         assertEquals(LampWatch.FLASHING, car.lowBatteryLamp());
         raw[Index.LOW_BATTERY_LAMP] = LampWatch.ON;
         assertEquals(LampWatch.ON, car.lowBatteryLamp());
+        raw[Index.LOW_BATTERY_LAMP] = LampWatch.HELD;
+        assertEquals(LampWatch.ON, car.lowBatteryLamp());
         raw[Index.LOW_BATTERY_LAMP] = KangooValues.UNKNOWN;
         assertEquals(LampWatch.OFF, car.lowBatteryLamp());
     }

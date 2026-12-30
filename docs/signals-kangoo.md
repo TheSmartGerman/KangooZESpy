@@ -275,7 +275,8 @@ The car counts as charging while the time to full charge is between 1 and 900 mi
   at a car: whether the app sees the flashing.** The lamp stands for a low battery. It is not known whether the car limits the power at the same
   time, see D21. A replay has only one value every 10 s if the log is from an older version, so it never shows the flashing.
   The announcements of the battery power use the same value. If they are on, the app reads `2110` every 10 s also in the high speed mode
-  and while the page Cells is open. This is too rare to see the lamp flash.
+  and while the page Cells is open. This is too rare to see the lamp flash. So in the high speed
+  mode the turtle stays for 60 s after the bit was last 1.
   **The meaning of the others is not checked.**
 
   | Request | Min | Signal | Byte | Bits | Scaling | Unit |

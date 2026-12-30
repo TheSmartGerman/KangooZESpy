@@ -156,6 +156,7 @@ final class CellAlarm implements MyBus.Listener {
                 highest = KangooValues.UNKNOWN;
                 break;
             case KangooSignals.Index.LOW_BATTERY_LAMP:
+                //not LampWatch.HELD, PowerAnnouncement has its own time for that
                 power.onLamp(value == LampWatch.ON || value == LampWatch.FLASHING, SystemClock.elapsedRealtime());
                 break;
             case KangooSignals.Index.OUTPUT_POSSIBLE_POWER:

@@ -94,6 +94,11 @@ public class ElmProtocolTest {
         }
 
         @Override
+        long steadyMillis() {
+            return passMillis == 0 ? super.steadyMillis() : clock;
+        }
+
+        @Override
         void publishProgress(int indice, int dado) {
             if (indice == 0 && dado == 21) clock += passMillis;
             events.add(new int[]{indice, dado});
@@ -471,6 +476,47 @@ public class ElmProtocolTest {
         assertEquals(0, count(secondCycle(false, 10000L), "2110"));
         assertEquals(1, count(secondCycle(false, 65000L), "2110"));
         assertEquals(0, count(secondCycle(true, 65000L), "2110"));
+    }
+
+    //without reading it more often. The lamp is lit in the first 20 passes of a second each
+    @Test
+    public void holdsTheLampForALowBatteryInHighSpeedMode() {
+        final int[] passes = {0};
+        final TestElm car = new TestElm() {
+            @Override
+            long elapsedMillis() {
+                return passes[0] <= 20 ? 65000L : 10000L;
+            }
+        };
+        TestTask task = new TestTask(car) {
+            @Override
+            void publishProgress(int indice, int dado) {
+                super.publishProgress(indice, dado);
+                if (indice == 0 && dado == 21 && ++passes[0] == 3) onBusEvent(new MainTaskResultEvent(6));
+            }
+
+            @Override
+            boolean endOfCycle() {
+                return passes[0] >= 100;
+            }
+        };
+        task.passMillis = 1001L;
+        try {
+            CellAlarm.setWatchingPower(true);
+            task.doInBackground();
+        }
+        finally {
+            CellAlarm.setWatchingPower(false);
+        }
+        StringBuilder states = new StringBuilder();
+        for (int[] event : task.events) {
+            if (event[0] == KangooSignals.EVENT_OFFSET + KangooSignals.Index.LOW_BATTERY_LAMP
+                    && event[1] != KangooValues.UNKNOWN) states.append(event[1]);
+        }
+        assertTrue(states.toString(), states.toString().matches("1{2,4}3{5}0{1,3}"));
+        //the first answer with the wrong length may be read twice
+        int reads = count(car.requests(), "2110");
+        assertTrue("" + reads, reads >= 8 && reads <= 12);
     }
 
     //between all slower frames and requests
