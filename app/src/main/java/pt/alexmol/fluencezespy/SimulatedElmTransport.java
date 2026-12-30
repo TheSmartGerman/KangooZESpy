@@ -348,6 +348,16 @@ class SimulatedElmTransport implements ElmTransport {
         return !charging() && power() < -20.0;
     }
 
+    //for the announcements of the power, although the battery is not empty
+    private boolean lowBatteryLamp() {
+        return cycleSeconds() >= 20.0 && cycleSeconds() < 100.0;
+    }
+
+    //kW, goes down to 15 and up again while the lamp is on
+    private double possiblePower() {
+        return lowBatteryLamp() ? 15.0 + Math.abs(cycleSeconds() - 60.0) * 1.25 : 65.0;
+    }
+
     private double packVoltage() {
         return 380.0 - power() * 0.2;
     }
@@ -462,7 +472,7 @@ class SimulatedElmTransport implements ElmTransport {
                 return new Response(request, 53)
                         .put(9, 4, Math.round(current() * -1000.0))     //mA, negative when discharged
                         .put(25, 2, 2200)                               //possible input power, 10 W
-                        .put(27, 2, 6500)                               //possible output power, 10 W
+                        .put(27, 2, Math.round(possiblePower() * 100.0))    //possible output power, 10 W
                         .put(29, 2, Math.round(packVoltage() * 100.0))
                         .put(31, 2, 14250)                              //12 V battery, mV
                         .put(35, 2, 90)                                 //internal resistance, mOhm
@@ -702,8 +712,8 @@ class SimulatedElmTransport implements ElmTransport {
                 return new Response(request, 17).bytes();
             case "2111":        //interval: 20 * 1000 km, 12 months, warning 15 * 100 km before
                 return new Response(request, 52).put(19, 1, 20).put(20, 1, 12).put(21, 1, 15).bytes();
-            case "2110":        //speed, km/h
-                return new Response(request, 19).put(12, 2, Math.round(speed())).bytes();
+            case "2110":        //lamp for a low traction battery, speed, km/h
+                return new Response(request, 19).put(4, 1, lowBatteryLamp() ? 0x20 : 0).put(12, 2, Math.round(speed())).bytes();
             default:
                 return null;
         }

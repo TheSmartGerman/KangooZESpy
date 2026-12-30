@@ -51,6 +51,7 @@ All classes are in `app/src/main/java/pt/alexmol/fluencezespy`. The package keep
 | `UpdateCheck`, `UpdateSettings`, `AppVersion` | search for a newer version on GitHub, its lines in the settings, and the comparison of versions |
 | `ServiceDates`, `ServiceReminder`, `ReminderBar`, `ServiceSettings` | service and inspection dates of the user: when they are due, storage and notification, the line below the pages, and the lines in the settings |
 | `CellWarning`, `CellAlarm`, `CellVoice`, `CellWarningBar`, `CellSettings` | warnings of the cells: when to warn, watching the connection, voice, the red line above the pages, and the lines in the settings |
+| `PowerAnnouncement` | when to announce the power that the battery can give, spoken by `CellAlarm` |
 | `CarPicture`, `ColourPalette` | picture of the car in the selected colours, and the palettes for them |
 
 The way of a value: `BTELMAsyncTask` reads it, `KangooSignals` decodes it, `MyBus` brings it to `MainActivity`, which keeps the raw value in `valoresmemorizados`. The pages show it through `KangooValues`.

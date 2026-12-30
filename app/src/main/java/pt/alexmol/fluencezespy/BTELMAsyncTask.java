@@ -1088,9 +1088,7 @@ class BTELMAsyncTask implements MyBus.Listener {
         if (due.contains(KangooSignals.Cycle.MINUTE)) silentEcus.clear();
         for (KangooSignals.Request request : KangooSignals.REQUESTS) {
             if (isCancelled() || !isReady()) return;
-            boolean watched = hsm && request == KangooSignals.CELL_LIMITS
-                    && CellAlarm.isWanted(due.contains(KangooSignals.Cycle.SECOND),
-                            due.contains(KangooSignals.Cycle.FIVE_SECONDS));
+            boolean watched = hsm && CellAlarm.isWatched(request, due);
             if (!due.contains(request.cycle) && !watched && !postponed.contains(request)) continue;
             if (firstPass && request.postponed) {
                 postponed.add(request);
@@ -1104,8 +1102,8 @@ class BTELMAsyncTask implements MyBus.Listener {
                 if (request.cycle == KangooSignals.Cycle.TEN_MINUTES) postponed.add(request);
                 continue;
             }
-            //the high speed mode only reads the fast values, the battery while charging, and the cells if the user
-            //wants to be warned
+            //the high speed mode only reads the fast values, the battery while charging, and what the user wants to be
+            //warned of
             if (hsm && !watched && request.cycle != KangooSignals.Cycle.ALWAYS
                     && !(charging && request == KangooSignals.BATTERY_MAIN)) continue;
 
@@ -1115,6 +1113,13 @@ class BTELMAsyncTask implements MyBus.Listener {
             if (silentEcus.contains(request.ecu) && request.cycle == KangooSignals.Cycle.TEN_MINUTES) {
                 postponed.add(request);
             }
+        }
+
+        boolean lampsAreDue = CellAlarm.isPowerWanted() && due.contains(KangooSignals.LAMPS.cycle);
+        if (lampsAreDue && !silentEcus.contains(KangooSignals.LAMPS.ecu)) {
+            if (isCancelled() || !isReady()) return;
+            refreshSpeed();
+            sendUnlessSilent(KangooSignals.LAMPS);
         }
 
         //without a log nobody would see the answers
@@ -1128,6 +1133,10 @@ class BTELMAsyncTask implements MyBus.Listener {
                 onceIsDue = false;
             }
             else if (!due.contains(request.cycle)) continue;
+            //the log already has this answer
+            if (lampsAreDue && request.ecu == KangooSignals.LAMPS.ecu && request.data.equals(KangooSignals.LAMPS.data)) {
+                continue;
+            }
             if (silentEcus.contains(request.ecu)) continue;
             refreshSpeed();
             sendUnlessSilent(request);

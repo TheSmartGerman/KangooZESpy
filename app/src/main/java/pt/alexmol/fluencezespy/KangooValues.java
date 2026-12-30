@@ -225,6 +225,11 @@ final class KangooValues {
         return power(scaled(Index.OUTPUT_POSSIBLE_POWER, 0.01));
     }
 
+    //the raw value of the input or output possible power
+    static boolean isPossiblePower(int power) {
+        return isKnown(power(power * 0.01));
+    }
+
     //%
     double stateOfHealth() {
         return scaled(Index.STATE_OF_HEALTH, 0.5);

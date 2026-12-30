@@ -10,6 +10,7 @@ import java.io.StringWriter;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.EnumSet;
 import java.util.List;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
@@ -756,6 +757,31 @@ public class ElmProtocolTest {
         }
         finally {
             CellAlarm.setWatching(false, false);
+        }
+    }
+
+    @Test
+    public void readsTheLampAndTheBatteryPowerIfWanted() {
+        List<String> logged = loggedCycles(1, false, null).get(0);
+        assertEquals(1, count(clusterRequests(null), "2110"));
+        TestElm elm = new TestElm();
+        runOneCycle(elm);
+        assertEquals(0, count(elm.requests(), "2110"));
+        try {
+            CellAlarm.setWatchingPower(true);
+            assertEquals(FAST_REQUESTS, secondCycle(true, 1000L));
+            assertFalse(CellAlarm.isWatched(KangooSignals.BATTERY_MAIN, EnumSet.of(KangooSignals.Cycle.SECOND)));
+            assertTrue(CellAlarm.isWatched(KangooSignals.BATTERY_MAIN, EnumSet.of(KangooSignals.Cycle.FIVE_SECONDS)));
+            assertFalse(CellAlarm.isWatched(KangooSignals.CELL_LIMITS, EnumSet.of(KangooSignals.Cycle.FIVE_SECONDS)));
+            elm = new TestElm();
+            assertValue(runOneCycle(elm), KangooSignals.EVENT_OFFSET + KangooSignals.Index.LOW_BATTERY_LAMP, 0);
+            assertEquals(1, count(elm.requests(), "2110"));
+            //not twice for the log
+            assertEquals(count(logged, "2110"), count(loggedCycles(1, false, null).get(0), "2110"));
+            assertEquals(Arrays.asList("022118"), clusterRequests("NO DATA\r\r>"));
+        }
+        finally {
+            CellAlarm.setWatchingPower(false);
         }
     }
 
