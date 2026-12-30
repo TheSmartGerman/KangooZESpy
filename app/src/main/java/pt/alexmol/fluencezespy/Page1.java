@@ -5,6 +5,7 @@ package pt.alexmol.fluencezespy;
  */
 
 import android.content.res.ColorStateList;
+import android.graphics.Paint;
 import android.graphics.Typeface;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -76,6 +77,32 @@ public class Page1 extends PageFragment {
         params.height = height;
         //not possible during the layout
         area.post(frame::requestLayout);
+    }
+
+    @Override
+    public void onViewCreated(View v, Bundle savedInstanceState) {
+        super.onViewCreated(v, savedInstanceState);
+        final TextView last = v.findViewById(R.id.isolation_1);
+        final ViewGroup column = (ViewGroup) last.getParent();
+        column.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
+            @Override
+            public void onLayoutChange(View changed, int left, int top, int right, int bottom,
+                                       int oldLeft, int oldTop, int oldRight, int oldBottom) {
+                //the view itself can be cut to the space that is left
+                Paint.FontMetricsInt font = last.getPaint().getFontMetricsInt();
+                if (bottom == top || last.getTop() + font.bottom - font.top <= bottom - top) return;
+                column.removeOnLayoutChangeListener(this);
+                //a new size has no effect during the layout
+                column.post(() -> limitColumn(column));
+            }
+        });
+    }
+
+    //Large fonts can need more height than the left column has. The insulation is its last value and would be cut
+    private static void limitColumn(ViewGroup column) {
+        for (int i = 0; i < column.getChildCount(); i++) {
+            if (column.getChildAt(i) instanceof TextView) limitTextSize((TextView) column.getChildAt(i));
+        }
     }
 
     @Override
