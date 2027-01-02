@@ -324,6 +324,32 @@ final class KangooValues {
                 && (millivolts < LOW_CELL_LIMIT || mean - millivolts >= LOW_CELL_BELOW_MEAN);
     }
 
+    //The cells whose shunt is active, such as "3 cells (5, 8, 12)"
+    static String balancingText(boolean[] shunts, boolean known) {
+        if (!known) return NO_VALUE;
+        int count = 0;
+        for (boolean active : shunts) if (active) count++;
+        if (count == 0) return "none";
+        return count + (count == 1 ? " cell (" : " cells (") + cellNumbers(shunts) + ")";
+    }
+
+    //The numbers of the marked cells from 1. Three or more neighbours become a range, such as "2, 4-6"
+    static String cellNumbers(boolean[] marked) {
+        StringBuilder text = new StringBuilder();
+        for (int i = 0; i < marked.length; i++) {
+            if (!marked[i]) continue;
+            int last = i;
+            while (last + 1 < marked.length && marked[last + 1]) last++;
+            if (text.length() > 0) text.append(", ");
+            text.append(i + 1);
+            if (last - i >= 2) {
+                text.append('-').append(last + 1);
+                i = last;
+            }
+        }
+        return text.toString();
+    }
+
 
     //****************************************************************************************
     // 12 V network and heater

@@ -283,6 +283,31 @@ public class KangooValuesTest {
         assertFalse(KangooValues.isLowCell(0, 3800.0));
     }
 
+    private static boolean[] cells(int... numbers) {
+        boolean[] marked = new boolean[KangooSignals.CELLS];
+        for (int number : numbers) marked[number - 1] = true;
+        return marked;
+    }
+
+    @Test
+    public void namesTheBalancedCells() {
+        assertEquals("-", KangooValues.balancingText(cells(), false));
+        //values of an earlier version, which did not store whether they are known
+        assertEquals("-", KangooValues.balancingText(cells(5), false));
+        assertEquals("none", KangooValues.balancingText(cells(), true));
+        assertEquals("1 cell (5)", KangooValues.balancingText(cells(5), true));
+        assertEquals("3 cells (1, 8, 96)", KangooValues.balancingText(cells(1, 8, 96), true));
+    }
+
+    @Test
+    public void joinsNeighbouringCells() {
+        assertEquals("", KangooValues.cellNumbers(cells()));
+        assertEquals("1, 2, 4-6, 94-96", KangooValues.cellNumbers(cells(1, 2, 4, 5, 6, 94, 95, 96)));
+        boolean[] all = new boolean[KangooSignals.CELLS];
+        Arrays.fill(all, true);
+        assertEquals("1-96", KangooValues.cellNumbers(all));
+    }
+
     @Test
     public void knowsWhetherTheCarIsActive() {
         assertTrue(car.isActive());

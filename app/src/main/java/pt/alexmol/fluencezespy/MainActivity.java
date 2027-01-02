@@ -59,6 +59,8 @@ public class MainActivity extends AppCompatActivity implements ActionBar.TabList
     public static int[] valoresmemorizados;
     public static short[] tensoesdascelulas;
     public static boolean[] shuntscelulas;
+    //false until the shunts were read once
+    static boolean shuntsKnown;
     //see Journal
     static int[] journal;
     //where the values come from, see ElmSimulation.source(). Only those of the car (null) are stored.
@@ -270,7 +272,11 @@ public class MainActivity extends AppCompatActivity implements ActionBar.TabList
         if (cell >= 0 && cell < KangooSignals.CELLS) tensoesdascelulas[cell] = (short) value;
 
         cell = number - KangooSignals.EVENT_CELL_SHUNT;
-        if (cell >= 0 && cell < KangooSignals.CELLS) shuntscelulas[cell] = value == 1;
+        if (cell >= 0 && cell < KangooSignals.CELLS) {
+            shuntscelulas[cell] = value == 1;
+            //all of them come in one answer
+            shuntsKnown = true;
+        }
 
         int entry = number - KangooSignals.EVENT_JOURNAL;
         if (entry >= 0 && entry < Journal.SIZE) {
@@ -401,6 +407,7 @@ public class MainActivity extends AppCompatActivity implements ActionBar.TabList
             valoresmemorizados = savedInstanceState.getIntArray("matriz");
             tensoesdascelulas = savedInstanceState.getShortArray("celulas");
             shuntscelulas = savedInstanceState.getBooleanArray("shunts");
+            shuntsKnown = savedInstanceState.getBoolean("shuntsknown");
             journal = savedInstanceState.getIntArray("journal");
             //saved by an older version
             if (journal == null) journal = Journal.empty();
@@ -714,6 +721,7 @@ public class MainActivity extends AppCompatActivity implements ActionBar.TabList
         Arrays.fill(valoresmemorizados, KangooValues.UNKNOWN);
         Arrays.fill(tensoesdascelulas, Short.MAX_VALUE);
         Arrays.fill(shuntscelulas, false);
+        shuntsKnown = false;
         Arrays.fill(journal, KangooValues.UNKNOWN);
         if (valuesSource == null) {
             SharedPreferences settings = getSharedPreferences("pt.alexmol.fluencezespy.settings", 0);
@@ -724,6 +732,7 @@ public class MainActivity extends AppCompatActivity implements ActionBar.TabList
                 tensoesdascelulas[i] = (short) settings.getInt("tensoesdascelulas" + i, Short.MAX_VALUE);
                 shuntscelulas[i] = settings.getBoolean("shunts" + i, false);
             }
+            shuntsKnown = settings.getBoolean("shuntsknown", false);
             for (int i = 0; i < journal.length; i++) journal[i] = settings.getInt("journal" + i, KangooValues.UNKNOWN);
         }
         //by default the range of the car
@@ -744,6 +753,7 @@ public class MainActivity extends AppCompatActivity implements ActionBar.TabList
             editor.putInt("tensoesdascelulas" + i, tensoesdascelulas[i]);
             editor.putBoolean("shunts" + i, shuntscelulas[i]);
         }
+        editor.putBoolean("shuntsknown", shuntsKnown);
         for (int i = 0; i < journal.length; i++) editor.putInt("journal" + i, journal[i]);
         editor.apply();
     }
@@ -789,6 +799,7 @@ public class MainActivity extends AppCompatActivity implements ActionBar.TabList
         savedInstanceState.putIntArray("matriz", valoresmemorizados);
         savedInstanceState.putShortArray("celulas", tensoesdascelulas);
         savedInstanceState.putBooleanArray("shunts", shuntscelulas);
+        savedInstanceState.putBoolean("shuntsknown", shuntsKnown);
         savedInstanceState.putIntArray("journal", journal);
 
         savedInstanceState.putInt("ecranactual", ecran);

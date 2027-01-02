@@ -51,6 +51,11 @@ public class BatteryVoltages extends AppCompatActivity implements MyBus.Listener
     // 25% of the space reserved for each cell is left empty
     private static final float BAR_WIDTH = 0.75f;
 
+    //dp below the chart: the green strip of the cells that are balanced, and the cell numbers under it
+    private static final float STRIP_TOP = 4f;
+    private static final float STRIP_HEIGHT = 7f;
+    private static final float NUMBERS_TOP = 14f;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -72,6 +77,7 @@ public class BatteryVoltages extends AppCompatActivity implements MyBus.Listener
         //the chart needs the space
         PageFragment.limitTextSize((TextView) findViewById(R.id.battery_information));
         PageFragment.limitTextSize((TextView) findViewById(R.id.power_information));
+        PageFragment.limitTextSize((TextView) findViewById(R.id.cell_report));
 
         mBarChart = (BarChart) findViewById(R.id.chart);
         setUpChart();
@@ -190,7 +196,8 @@ public class BatteryVoltages extends AppCompatActivity implements MyBus.Listener
         xAxis.setDrawGridLines(false);
         xAxis.setValueFormatter(new CellNumberFormatter());
         mBarChart.setXAxisRenderer(new CellAxisRenderer(mBarChart.getViewPortHandler(), xAxis,
-                mBarChart.getTransformer(YAxis.AxisDependency.LEFT)));
+                mBarChart.getTransformer(YAxis.AxisDependency.LEFT), getResources().getColor(R.color.verde)));
+        xAxis.setYOffset(NUMBERS_TOP);
 
         mBarChart.getAxisLeft().setValueFormatter(new MyYAxisValueFormatter());
         mBarChart.getAxisRight().setEnabled(false);
@@ -209,7 +216,7 @@ public class BatteryVoltages extends AppCompatActivity implements MyBus.Listener
         }
     }
 
-    //blue: normal, green: shunt active, red: low, see KangooValues.isLowCell()
+    //blue: normal, red: low, see KangooValues.isLowCell(). The shunts are in the strip below, see CellAxisRenderer.
     private void updateChart() {
 
         short[] cells = MainActivity.tensoesdascelulas;
@@ -223,7 +230,6 @@ public class BatteryVoltages extends AppCompatActivity implements MyBus.Listener
             entries.add(new BarEntry(i, KangooValues.isCellVoltage(cells[i]) ? cells[i] / 1000.0f : 0.0f));
 
             colors[i] = getResources().getColor(R.color.azul);
-            if (MainActivity.shuntscelulas[i]) colors[i] = getResources().getColor(R.color.verde);
             if (KangooValues.isLowCell(cells[i], mean)) {
                 colors[i] = getResources().getColor(R.color.vermelho);
                 low.append(low.length() == 0 ? "" : ", ").append(i + 1);
@@ -248,10 +254,10 @@ public class BatteryVoltages extends AppCompatActivity implements MyBus.Listener
         mBarChart.setData(data);
         mBarChart.invalidate(); // refresh
 
-        String report = "";
+        String report = "Balancing: " + KangooValues.balancingText(MainActivity.shuntscelulas, MainActivity.shuntsKnown);
         if (KangooValues.isKnown(mean)) {
             report = "Low cells (" + KangooValues.LOW_CELL_BELOW_MEAN + "mV below mean): "
-                    + (low.length() == 0 ? "none" : low);
+                    + (low.length() == 0 ? "none" : low) + "\n" + report;
         }
         ((TextView) findViewById(R.id.cell_report)).setText(report);
     }
@@ -406,6 +412,7 @@ public class BatteryVoltages extends AppCompatActivity implements MyBus.Listener
      * Reproduces the x axis labels of MPAndroidChart 2.x: every n-th cell is labelled, starting
      * with the first one, where n is the smallest step that leaves enough room for the labels at
      * the current zoom level. The 3.x default only uses about 6 "round" values.
+     * Also draws the strip with the cells whose shunt is active, between the bars and the labels.
      */
     private static class CellAxisRenderer extends XAxisRenderer {
 
@@ -413,9 +420,32 @@ public class BatteryVoltages extends AppCompatActivity implements MyBus.Listener
         private static final String LABEL_SPACE = "hhhhhh";
 
         private final Rect textBounds = new Rect();
+        private final Paint stripPaint = new Paint();
+        private final float[] edges = new float[4];
 
-        CellAxisRenderer(ViewPortHandler viewPortHandler, XAxis xAxis, Transformer trans) {
+        CellAxisRenderer(ViewPortHandler viewPortHandler, XAxis xAxis, Transformer trans, int stripColor) {
             super(viewPortHandler, xAxis, trans);
+            stripPaint.setColor(stripColor);
+        }
+
+        @Override
+        public void renderAxisLabels(Canvas c) {
+            super.renderAxisLabels(c);
+            if (!MainActivity.shuntsKnown) return;
+
+            float top = mViewPortHandler.contentBottom() + Utils.convertDpToPixel(STRIP_TOP);
+            float bottom = top + Utils.convertDpToPixel(STRIP_HEIGHT);
+            int saved = c.save();
+            //the chart can be zoomed and moved
+            c.clipRect(mViewPortHandler.contentLeft(), top, mViewPortHandler.contentRight(), bottom);
+            for (int i = 0; i < CELL_COUNT; i++) {
+                if (!MainActivity.shuntscelulas[i]) continue;
+                edges[0] = i - BAR_WIDTH / 2;
+                edges[2] = i + BAR_WIDTH / 2;
+                mTrans.pointValuesToPixel(edges);
+                c.drawRect(edges[0], top, edges[2], bottom, stripPaint);
+            }
+            c.restoreToCount(saved);
         }
 
         @Override
