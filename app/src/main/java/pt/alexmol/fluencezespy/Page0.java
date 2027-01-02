@@ -30,6 +30,10 @@ public class Page0 extends PageFragment {
 
     private static final int NOT_MEASURED = -12345;
 
+    //middle of the flat lid in the picture of the battery, as a part of its width and height
+    private static final float LID_X = 0.53f;
+    private static final float LID_Y = 0.245f;
+
     //width of the area with the arrow for the power
     private int arrowAreaWidth = NOT_MEASURED;
 
@@ -65,8 +69,25 @@ public class Page0 extends PageFragment {
                 startActivity(new Intent(getActivity(), BatteryVoltages.class));
             }
         });
+        placeTapInfo((ImageView) v.findViewById(R.id.buttonbatterycell), v.findViewById(R.id.tapinfo_0));
 
         return v;
+    }
+
+    //Moves the badge from the middle of the button to the lid of the battery. The size of the picture in the button
+    //depends on the screen.
+    private static void placeTapInfo(final ImageView button, final View badge) {
+        button.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
+            @Override
+            public void onLayoutChange(View view, int left, int top, int right, int bottom,
+                                       int oldLeft, int oldTop, int oldRight, int oldBottom) {
+                float[] lid = {LID_X * button.getDrawable().getIntrinsicWidth(),
+                        LID_Y * button.getDrawable().getIntrinsicHeight()};
+                button.getImageMatrix().mapPoints(lid);
+                badge.setTranslationX(button.getPaddingLeft() + lid[0] - button.getWidth() / 2f);
+                badge.setTranslationY(button.getPaddingTop() + lid[1] - button.getHeight() / 2f);
+            }
+        });
     }
 
     @Override
